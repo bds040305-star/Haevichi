@@ -21,16 +21,16 @@
   const propNames={hotel:'Haevichi Hotel Jeju',resort:'Haevichi Resort Jeju',rolling:'Rollinghills Hotel'};
   const roomData=[
     ['superior','수페리어','Superior','47338362cc6d2e55.png','킹 베드 / 세미더블 2개 택1','빌리지뷰',2,3,'46.8㎡',232000],
-    ['deluxe','디럭스','Deluxe','30965388852e536d.png','킹 베드 / 세미더블 2개 택1','오션뷰',2,3,'46.8㎡',296000],
-    ['executive','이그제큐티브','Executive','dd612d9dbef41dd6.png','킹 베드 / 세미더블 2개 택1','오션뷰',2,3,'46.8㎡',338000],
+    ['deluxe','디럭스','Deluxe','30965388852e536d.png','킹 베드 / 세미더블 2개 택1','시사이드뷰',2,3,'46.8㎡',296000],
+    ['executive','이그제큐티브','Executive','dd612d9dbef41dd6.png','킹 베드 / 세미더블 2개 택1','오션프론트뷰',2,3,'46.8㎡',338000],
     ['ondol','온돌','Ondol','4f4564d3be06b874.png','온돌바닥','빌리지뷰',2,3,'46.8㎡',392200],
     ['ocean','오션 스위트','Ocean Suite','c988ae30aa3200d2.png','킹 베드 1개','오션뷰',2,3,'93.0㎡',480550],
-    ['king','킹 스위트','King Suite','b1a5ba07c81a2311.png','킹 베드','선택가능',2,3,'93.0㎡',520000],
-    ['family','패밀리 스위트','Family Suite','b15734fcc89b93b8.png','킹 베드 + 더블 베드','선택가능',4,5,'93.0㎡',620550],
+    ['king','킹 스위트','King Suite','b1a5ba07c81a2311.png','킹 베드 1개','오션뷰 / 빌리지뷰',2,3,'93.0㎡',520000],
+    ['family','패밀리 스위트','Family Suite','b15734fcc89b93b8.png','킹 베드 + 더블 베드','오션뷰 / 빌리지뷰',4,5,'93.0㎡',620550],
     ['ondol-suite','온돌 스위트','Ondol Suite','61c7c70ba9075c8f.png','온돌바닥','빌리지뷰',4,5,'93.0㎡',620550],
     ['royal','해비치 / 로얄 스위트','Haevichi Royal Suite','0a45cb6fc3d1bc89.png','킹 베드 1개 + 세미더블 2개','오션뷰',4,5,'188.0㎡',null],
-    ['presidential','프레지덴셜 스위트','Presidential Suite','85d361653ee681a4.png','킹 베드 + 더블 베드 2개','선택가능',4,6,'317.0㎡',null],
-    ['honors','아니스지 스페이스','Honors Space','0b4f44240b72751a.png','킹 베드 + 더블 베드 2개 + 소파 베드','선택가능',4,6,'317.0㎡',null]
+    ['presidential','프레지덴셜 스위트','Presidential Suite','85d361653ee681a4.png','킹 베드 + 더블 베드 2개','전망 문의',4,6,'317.0㎡',null],
+    ['honors','아니스지 스페이스','Honors Space','0b4f44240b72751a.png','킹 베드 + 더블 베드 2개 + 소파 베드','객실 타입별 상이',4,6,'317.0㎡',null]
   ].map(([id,name,en,img,bed,view,base,max,area,price])=>({id,name,en,img:assets+img,bed,view,base,max,area,price,property:'hotel'}));
   // Room facts: original design and official resort room pages, brochure and FAQ.
   // Areas are supply/gross areas where published; uncertain fields use a regular inquiry label.
@@ -62,7 +62,7 @@
   const byProperty=()=>all.filter(r=>r.property===state.search.property);
   const adultLimit=r=>r.property==='resort'&&['stone','sunset'].includes(r.id)?2:Math.min(r.max,4);
   const fit=r=>state.search.guests.every(g=>g.adults+g.children<=r.max&&g.adults<=adultLimit(r));
-  const safeURL=(name,query={})=>name+'?'+new URLSearchParams({...query,v:'20261225l'});
+  const safeURL=(name,query={})=>name+'?'+new URLSearchParams({...query,v:'20261225m'});
   const go=(name,params={})=>{save();location.href=safeURL(name,params)};
   const primary=(label,attrs='')=>'<button class="hd-btn" type="button" '+attrs+'>'+esc(label)+'</button>';
   const outline=(label,attrs='')=>'<button class="hd-btn outline" type="button" '+attrs+'>'+esc(label)+'</button>';
