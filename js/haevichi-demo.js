@@ -62,7 +62,7 @@
   const byProperty=()=>all.filter(r=>r.property===state.search.property);
   const adultLimit=r=>r.property==='resort'&&['stone','sunset'].includes(r.id)?2:Math.min(r.max,4);
   const fit=r=>state.search.guests.every(g=>g.adults+g.children<=r.max&&g.adults<=adultLimit(r));
-  const safeURL=(name,query={})=>name+(Object.keys(query).length?'?'+new URLSearchParams(query):'');
+  const safeURL=(name,query={})=>name+'?'+new URLSearchParams({...query,v:'20261225l'});
   const go=(name,params={})=>{save();location.href=safeURL(name,params)};
   const primary=(label,attrs='')=>'<button class="hd-btn" type="button" '+attrs+'>'+esc(label)+'</button>';
   const outline=(label,attrs='')=>'<button class="hd-btn outline" type="button" '+attrs+'>'+esc(label)+'</button>';
@@ -98,7 +98,8 @@
     $('.hd-compare-tray',app)?.remove();
     const rooms=state.compare.map(getRoom).filter(Boolean);
     if(!rooms.length)return;
-    const tray=document.createElement('aside');tray.className='hd-compare-tray';tray.setAttribute('aria-label','객실 비교');
+    const inDetail=page==='room';const tray=document.createElement(inDetail?'div':'aside');tray.className='hd-compare-tray'+(inDetail?' hd-detail-tray':'');if(inDetail)tray.setAttribute('role','group');tray.setAttribute('aria-label','객실 비교');
+    if(inDetail){tray.innerHTML='<h3>객실 비교 <span>'+rooms.length+'/3</span></h3><ul class="hd-detail-compare-list">'+rooms.map(x=>'<li><span>'+esc(x.name)+' <small>'+(x.property==='hotel'?'호텔':'리조트')+'</small></span><button type="button" data-action="compare-toggle" data-room-id="'+x.id+'" aria-label="'+esc(x.name)+' 비교에서 삭제">×</button></li>').join('')+'</ul>'+primary('객실비교하기','data-action="compare-open"'+(rooms.length<2?' disabled':''))+link('다른 객실 찾기',safeURL('reservation.html',{property:selected().property}),'hd-btn outline small');$('.hd-book-panel',app)?.append(tray);return;}
     tray.innerHTML='<h3>객실 비교 <span>'+rooms.length+'/3</span></h3>'+(trayCollapsed?'':Array.from({length:3},(_,i)=>rooms[i]?'<div class="hd-compare-slot"><img src="'+rooms[i].img+'" alt=""><p>'+esc(rooms[i].name)+' <small>'+ (rooms[i].property==='hotel'?'호텔':'리조트')+'</small></p><button type="button" data-action="compare-toggle" data-room-id="'+rooms[i].id+'" aria-label="'+esc(rooms[i].name)+' 비교에서 삭제">×</button></div>':'<div class="hd-compare-slot"><span class="hd-demo-note">비교할 객실 추가</span></div>').join('')+primary('객실비교하기','data-action="compare-open"'+(rooms.length<2?' disabled':''))+(page==='room'?link('다른 객실 찾기',safeURL('reservation.html',{property:selected().property}),'hd-btn outline small'):''))+'<button type="button" class="hd-tray-collapse" data-action="tray">'+(trayCollapsed?'펼치기 ↓':'접기 ↑')+'</button>';app.append(tray)
   }
   function renderReservation(){

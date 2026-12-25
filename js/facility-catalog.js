@@ -331,7 +331,7 @@ window.facilityCatalog = {
   "nolmung": {
     "title": "Nolmung",
     "name": "놀멍",
-    "desc": "어린이용 클라이밍과 에어포켓이 마련된 키즈 놀이터에서 <br>미취학 어린이들도 즐겁게 뛰어놀 수 있습니다.",
+    "desc": "어린이용 클라이밍과 에어포켓이 마련된 키즈 놀이터에서  미취학 어린이들도 즐겁게 뛰어놀 수 있습니다.",
     "hero": "./images/facility-details/nolmung-0.webp",
     "photos": [
       "./images/facility-details/nolmung-1.webp",
@@ -374,7 +374,7 @@ window.facilityCatalog = {
   "entertainment-zone": {
     "title": "Entertainment Zone",
     "name": "엔터테인먼트 존",
-    "desc": "닌텐도 & 플레이스테이션 등 콘솔 게임을 통해 몰입감 넘치는 <br>다양한 게이밍을 경험해 보세요.",
+    "desc": "닌텐도 & 플레이스테이션 등 콘솔 게임을 통해 몰입감 넘치는  다양한 게이밍을 경험해 보세요.",
     "hero": "./images/facility-details/entertainment-zone-0.webp",
     "photos": [
       "./images/facility-details/entertainment-zone-1.webp",
