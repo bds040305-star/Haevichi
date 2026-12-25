@@ -15,7 +15,7 @@
     hero.alt = data.name + ' 대표 이미지';
     const photo = byId('facility-photo'), gallery = byId('facility-gallery');
     const previous = gallery.querySelector('.is-prev'), next = gallery.querySelector('.is-next');
-    const counter = gallery.querySelector('.facility-gallery-count');
+    gallery.querySelector('.facility-gallery-count')?.remove();
     if (data.captions) gallery.classList.add('is-art-gallery');
     const caption = document.createElement('p');
     if(data.captions){caption.className='facility-gallery-caption';caption.setAttribute('aria-live','polite');gallery.append(caption);}
@@ -24,10 +24,9 @@
         photo.src = data.photos[index];
         photo.alt = data.captions ? data.captions[index] : data.name + ' 사진 ' + (index+1);
         if(data.captions) caption.textContent=data.captions[index];
-        counter.textContent = (index+1) + ' / ' + data.photos.length;
     };
     show();
-    if (data.photos.length < 2) [previous,next,counter].forEach(el=>el.hidden=true);
+    if (data.photos.length < 2) [previous,next].forEach(el=>el.hidden=true);
     function step(direction) {index = (index + direction + data.photos.length) % data.photos.length; show();}
     previous.addEventListener('click',()=>step(-1));
     next.addEventListener('click',()=>step(1));
