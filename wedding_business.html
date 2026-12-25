@@ -9,13 +9,15 @@
     <link rel="stylesheet" href="./font/offers-font.css">
     <link rel="stylesheet" href="./css/offers-common.css">
     <link rel="stylesheet" href="./css/header.css?v=20261225b">
-    <link rel="stylesheet" href="./css/wedding_business.css">
+    <link rel="stylesheet" href="./css/wedding_business.css?v=20261225c">
     <link rel="stylesheet" href="./css/footer.css">
     <script defer src="./js/top-fl-btn.js"></script>
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
+<link rel="stylesheet" href="./css/mobile-pages.css?v=20261225c">
 </head>
 
-<body>
+<body class="hae-mobile-page hae-mobile-wedding">
     <!-- header -->
     <header class="site-header">
         <div class="header-bar">
@@ -23,9 +25,8 @@
 
                 <!-- header-left -->
                 <div class="header-left">
-                    <h1><h1 class="site-logo-heading"><a href="./index.html" class="header-logo">
+                    <h1 class="site-logo-heading"><a href="./index.html" class="header-logo">
                             <img src="./images/logo/black.png" alt="Haevichi"></a></h1>
-                    </h1>
 
                     <nav class="main-nav" id="mobile-navigation" aria-label="주요 메뉴">
                         <ul class="main-menu">
@@ -461,8 +462,18 @@
                                 </div>
                             </li>
 
-                            <li class="main-menu-item main-menu-item--direct">
-                                <a href="./membership.html">멤버십</a>
+                            <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
                             </li>
                         </ul>
 
@@ -555,7 +566,7 @@
 
         <!-- hero -->
         <section class="wedding-business-hero">
-            <img src="./images/weddingnbusiness_section/weddingnbusiness_main.jpg" alt="야외 웨딩 연회장 전경">
+            <picture class="mobile-hero-picture"><source media="(max-width:767px)" srcset="./images/figma/mobile-pages/aa4b34233a304a2f.webp"><img src="./images/weddingnbusiness_section/weddingnbusiness_main.jpg" alt="야외 웨딩 연회장 전경"></picture>
             <h1>WEDDING &amp;BUSINESS</h1>
         </section>
 
@@ -724,6 +735,15 @@
         </section>
 
     </main>
+<aside class="mobile-membership-banner hae-mobile-only" aria-labelledby="mobile-membership-title">
+  <h2 id="mobile-membership-title">Haevichi<br>Membership</h2>
+  <div class="mobile-membership-cards">
+    <a href="./membership.html#rollinghills-membership"><img src="./images/figma/0240127b09f9866d.webp" alt="롤링힐스 멤버십" loading="lazy"></a>
+    <a href="./membership.html#haevichi-membership"><img src="./images/figma/f3a2d3260ce01aa4.webp" alt="해비치 멤버십" loading="lazy"></a>
+  </div>
+  <p>해비치 멤버십과 함께 특별한 혜택을 경험해 보세요.</p>
+  <a class="mobile-outline-link" href="./membership.html">자세히 보기 <span aria-hidden="true">→</span></a>
+</aside>
     <!-- footer -->
     <footer class="site-footer">
         <div class="footer-inner">

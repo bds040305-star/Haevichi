@@ -1,0 +1,141 @@
+.hae-mobile-only{display:none}
+@media(max-width:767px){
+ .hae-mobile-only{display:block}
+ .hae-desktop-only{display:none!important}
+ .hae-mobile-page{font-size:14px;color:#171717}
+ .hae-mobile-page .site-header,.hae-mobile-page .header-bar{height:60px}
+ .hae-mobile-page .header-inner{padding-inline:24px}
+ .hae-mobile-page .header-logo img{width:100px;height:auto}
+ .hae-mobile-page .header-right{gap:10px}
+ .hae-mobile-page .header-right .reservation-button{width:82px;height:36px;min-height:36px;font-size:12px;border-radius:4px;background:#005bb2}
+ .hae-mobile-page .mobile-menu-icon{width:26px;height:24px}
+ .hae-mobile-page .main-nav,.hae-mobile-page .mobile-menu-backdrop{top:60px}
+ .hae-mobile-page .main-nav{height:calc(100dvh - 60px)}
+ .hae-mobile-page.hae-mobile-hero-top:not(.menu-open) .site-header,.hae-mobile-page.hae-mobile-hero-top:not(.menu-open) .header-bar{background:transparent;border-bottom-color:transparent}
+ .hae-mobile-page.hae-mobile-hero-top:not(.menu-open) .header-logo img,.hae-mobile-page.hae-mobile-hero-top:not(.menu-open) .mobile-menu-open-icon{filter:invert(1)}
+ .hae-mobile-page.menu-open .site-header,.hae-mobile-page.menu-open .header-bar{background:white}
+ .hae-mobile-page.menu-open .header-logo img,.hae-mobile-page.menu-open .mobile-menu-icon{filter:none}
+ .hae-mobile-page [data-aos]:not(.aos-animate){opacity:1!important;transform:none!important}
+ .hae-mobile-page :is(.sub-visual,.offers-hero,.wedding-business-hero,.hero){height:340px;min-height:340px;aspect-ratio:auto;margin:0;padding:0;position:relative;overflow:hidden;isolation:isolate}
+ .hae-mobile-page .mobile-hero-picture{display:block;position:absolute;inset:0;overflow:hidden;z-index:-2}
+ .hae-mobile-page .mobile-hero-picture img{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;z-index:auto}
+ .hae-mobile-page :is(.sub-visual,.offers-hero,.wedding-business-hero)::before,.hae-mobile-page .hero__overlay{background:#0002;z-index:-1}
+ .hae-mobile-page .hero__bg{display:none}
+ .hae-mobile-page :is(.sub-visual h1,.sub-visual .inner h1,.offers-hero h1,.wedding-business-hero h1,.hero__title){position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:"Minion Pro",Georgia,serif;font-size:40px;font-weight:400;letter-spacing:.01em;line-height:1.06;text-align:center;white-space:normal;width:calc(100% - 40px);margin:0;padding:0;z-index:2}
+ .hae-mobile-hotel .sub-visual h1,.hae-mobile-resort .sub-visual h1{max-width:240px}
+ .hae-mobile-hotel .mobile-hero-picture img,.hae-mobile-resort .mobile-hero-picture img{object-position:center bottom}
+ .hae-mobile-dining .mobile-hero-picture img{width:474.36%;height:180.5%;top:-52.34%;left:-116.36%;right:auto;bottom:auto;object-fit:fill}
+ .hae-mobile-facility .mobile-hero-picture img{width:226.11%;height:179.56%;top:-25.07%;left:-63.06%;right:auto;bottom:auto;object-fit:fill}
+ .hae-mobile-membership .mobile-hero-picture img{width:300%;height:147.24%;top:-28%;left:-107.35%;right:auto;bottom:auto;object-fit:fill}
+ .hae-mobile-offers .mobile-hero-picture img{object-position:center 36%}
+ .hae-mobile-page :is(.room-overview-wrap,.dining-section,.dining-wrap,.facility-section,.membership-detail-wrap){padding-top:60px}
+ .hae-mobile-page :is(.room-overview-wrap .inner,.dining-section .inner,.dining-wrap .inner,.facility .inner,.membership-detail-wrap .inner){padding:0 24px;max-width:100%}
+ .hae-mobile-page :is(.title-box,.section-head,.section-heading){text-align:center;align-items:center;justify-content:center;margin:0 0 32px;gap:6px}
+ .hae-mobile-page :is(.title-box .section-title,.section-head__title,.section-heading h2){font-family:"Minion Pro",Georgia,serif;font-weight:400!important;font-size:34px!important;line-height:1.12;margin:0 0 6px}
+ .hae-mobile-page :is(.title-box p,.section-head__desc,.section-heading>p){font-size:14px!important;line-height:1.5;max-width:320px;margin:0 auto}
+ .hae-mobile-page :is(.title-box p,.section-head__desc,.section-heading>p) br{display:none}
+ .hae-mobile-page .room-overview-list{display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+ .hae-mobile-page .room-overview-list li .img-box{width:100%;aspect-ratio:342/186;max-width:none}
+ .hae-mobile-page .room-overview-list li .text-box{margin-top:12px}
+ .hae-mobile-page .room-overview-list li .text-box h3{font-size:18px;line-height:1.35;margin-bottom:6px}
+ .hae-mobile-page .room-overview-list li .text-box p{font-size:14px;line-height:1.55;font-weight:400}
+ .hae-mobile-page .room-overview-wrap:last-of-type{padding-bottom:60px}
+ .hae-mobile-page .facility-section{padding-bottom:0}
+ .hae-mobile-page .facility-section:last-child{padding-bottom:60px}
+ .hae-mobile-page .image-group{margin-top:32px;gap:14px}
+ .hae-mobile-page .image-row{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+ .hae-mobile-page .image-row .img-box{width:100%;max-width:none;aspect-ratio:342/146;height:auto}
+ .hae-mobile-page .image-row .img-box img{width:100%;height:100%;object-fit:cover}
+ .hae-mobile-page .mobile-pool-link{position:absolute;inset:0;z-index:5}
+ .hae-mobile-page .mobile-pool-link:focus-visible{outline:3px solid #005bb2;outline-offset:-3px}
+ .hae-mobile-page .membership-detail-wrap .title-box{margin:0 0 42px}
+ .hae-mobile-page .membership-list{display:flex;flex-direction:column;gap:30px;margin:0;padding:0}
+ .hae-mobile-page .membership-list>li{gap:14px}
+ .hae-mobile-page #rollinghills-membership{order:-1}
+ .hae-mobile-page .membership-list .img-box{width:100%;aspect-ratio:342/176}
+ .hae-mobile-page .membership-list .img-box img{width:100%;height:100%;object-fit:contain;background:#777}
+ .hae-mobile-page #haevichi-membership .img-box img{background:#005bb2}
+ .hae-mobile-page .membership-list .brand{font-size:11px;margin-bottom:4px}
+ .hae-mobile-page .membership-list h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+ .hae-mobile-page .membership-list .detail{font-size:14px;line-height:1.4}
+ .hae-mobile-page .membership-list .price-wrap{padding-top:6px;margin:8px 0 0;border:0}
+ .hae-mobile-page .membership-list .price{font-size:17px}
+ .hae-mobile-page .membership-detail-wrap{padding-bottom:56px}
+ .hae-mobile-page .wedding-business-hero+.content-section,.hae-mobile-page .content-section{margin-top:60px}
+ .hae-mobile-page .content-container{width:calc(100% - 48px)}
+ .hae-mobile-page .wedding-list,.hae-mobile-page .business-list{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+ .hae-mobile-page .wedding-item{display:flex;flex-direction:column;gap:12px}
+ .hae-mobile-page .wedding-item>img{width:100%;aspect-ratio:342/176;object-fit:cover}
+ .hae-mobile-page .wedding-item-content{width:100%;align-self:auto}
+ .hae-mobile-page .wedding-item-content h3{font-size:18px}
+ .hae-mobile-page .wedding-item-content>p{display:block;overflow:visible;font-size:14px;line-height:1.5}
+ .hae-mobile-page .wedding-item .more-link{width:146px;min-height:40px}
+ .hae-mobile-page .business-card{position:relative;min-height:190px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:white;isolation:isolate}
+ .hae-mobile-page .business-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;margin:0}
+ .hae-mobile-page .business-card::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 10%,#000b 85%);z-index:-1}
+ .hae-mobile-page .business-card h3,.hae-mobile-page .business-card>p{position:relative;color:white;font-size:14px;line-height:1.4;margin:0 0 4px}
+ .hae-mobile-page .business-card h3{font-size:18px}
+ .hae-mobile-page .business-card .more-link{display:none}
+ .hae-mobile-page .catering-section{margin-bottom:60px}
+ .mobile-offers-intro{padding:60px 24px 16px;text-align:center}
+ .mobile-offers-intro h2{font-family:"Minion Pro",Georgia,serif;font-size:34px;font-weight:400;line-height:38px;margin:0 0 6px}
+ .mobile-offers-intro>p{font-size:14px;line-height:1.5}
+ .mobile-offers-tabs ul,.mobile-dining-tabs ul{display:flex;justify-content:flex-start;gap:16px;overflow-x:auto;max-width:100%;margin-top:34px}
+ .mobile-offers-tabs button,.mobile-dining-tabs button{font:inherit;font-size:13px;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent;min-height:40px}
+ .mobile-offers-tabs button[aria-pressed=true],.mobile-dining-tabs button[aria-pressed=true]{font-weight:600;border-bottom-color:#171717}
+ .hae-mobile-offers .offers-section{margin:0 0 24px;padding:0}
+ .hae-mobile-offers .offers-container{width:calc(100% - 48px)}
+ .hae-mobile-offers .offers-container>h2{display:none}
+ .hae-mobile-offers .offers-list{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+ .hae-mobile-offers .offers-card{padding:0;min-width:0}
+ .hae-mobile-offers .offers-card>img{aspect-ratio:342/183;width:100%;height:auto}
+ .hae-mobile-offers .offers-card .mobile-offer-tag{color:#005bb2;font-size:12px;margin:10px 0 3px}
+ .hae-mobile-offers .offers-card h3{font-size:17px;margin:4px 0 6px;line-height:1.3}
+ .hae-mobile-offers .offers-card p{font-size:13px;line-height:1.4;margin:4px 0}
+ .hae-mobile-offers .offers-card .offers-more{display:none}
+ .mobile-offer-meta{display:flex;align-items:end;justify-content:space-between;gap:6px;margin-top:12px;font-size:11px}
+ .mobile-offer-meta strong{font-size:15px}
+ .mobile-offer-meta small{font-size:10px}
+ .mobile-offer-hidden,.mobile-dining-hidden{display:none!important}
+ .mobile-offers-pages ul{display:flex;justify-content:center;gap:16px;margin:38px 0 60px}
+ .mobile-offers-pages button{min-width:36px;min-height:36px;color:#555}
+ .mobile-offers-pages button[aria-current=page]{color:#005bb2;font-weight:700}
+ .mobile-dining-feature>img{width:100%;aspect-ratio:342/176;object-fit:cover;margin-bottom:24px}
+ .mobile-dining-feature .mobile-dining-category{color:#808080;font-size:16px}
+ .mobile-dining-feature h3{font-size:32px;font-weight:400;line-height:1.3;margin:10px 0}
+ .mobile-dining-feature>p{font-size:15px;line-height:1.55}
+ .mobile-dining-feature .mobile-outline-link{margin-top:22px}
+ .mobile-dining-tabs{margin:80px 0 18px}
+ .hae-mobile-dining .dining-list{margin-top:0;gap:24px}
+ .hae-mobile-dining .dining-list>li{width:100%;max-width:none;aspect-ratio:342/320}
+ .hae-mobile-dining .dining-list>li::before{background:linear-gradient(transparent 25%,#000b 100%)}
+ .hae-mobile-dining .dining-list>li .text-box{padding:16px}
+ .hae-mobile-dining .bakery-bar-wrap{padding-top:0}
+ .hae-mobile-dining .bakery-bar-wrap .title-box{display:none}
+ .hae-mobile-dining .bakery-bar-wrap .dining-list{padding-bottom:0}
+ .mobile-renewal-empty[hidden]{display:none!important}
+ .mobile-renewal-empty{padding:40px 0;text-align:center;color:#737373}
+ .hae-mobile-dining .dining-section,.hae-mobile-dining .bakery-bar-wrap{padding-bottom:48px}
+ .mobile-membership-banner{padding:42px 24px;background:#d4d4d4;color:#171717}
+ .mobile-membership-banner h2{font-size:28px;font-weight:500;line-height:1.1;margin:0 0 20px}
+ .mobile-membership-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:22px}
+ .mobile-membership-cards img{width:100%;height:auto;display:block;aspect-ratio:1.6;object-fit:contain}
+ .mobile-membership-banner p{font-size:13px;line-height:1.5;margin-bottom:16px}
+ .mobile-outline-link{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;min-height:38px;padding:8px 14px;border:1px solid #404040;color:#171717;font-size:13px}
+ .hae-mobile-page .site-footer{background:#171b1e}
+ .hae-mobile-page .footer-inner{padding-inline:24px;gap:24px}
+ .hae-mobile-page .footer-logo,.hae-mobile-page .footer-logo img{width:144px;height:auto}
+ .hae-mobile-page .footer-top{align-items:flex-start}
+ .hae-mobile-page .footer-cert{flex-direction:row;flex-wrap:wrap;gap:14px}
+}
+
+@media(min-width:768px){.mobile-hero-picture{display:contents}}
+@media(max-width:767px){
+ .hae-mobile-page .sub-visual .inner{position:static!important}
+ .hae-mobile-page .sub-visual .inner h1{top:50%!important;position:absolute!important;transform:translate(-50%,-50%)}
+ .hae-mobile-page.hae-mobile-hero-top:not(.menu-open) .header-bar{background:linear-gradient(#0004,transparent)}
+ .hae-mobile-offers .offers-card h3,.hae-mobile-offers .offers-card>p{min-height:0!important;margin:4px 0 6px!important}
+ .hae-mobile-offers .offers-card .mobile-offer-tag{margin:10px 0 3px!important}
+ .hae-mobile-membership .membership-list .img-box{position:relative;overflow:hidden;height:auto;aspect-ratio:342/176}
+ .hae-mobile-membership .membership-list .img-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+}

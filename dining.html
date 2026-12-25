@@ -13,15 +13,18 @@
     <link rel="stylesheet" href="./font/font.css">
     <link rel="stylesheet" href="./css/common.css">
     <link rel="stylesheet" href="./css/header.css?v=20261225b">
-    <link rel="stylesheet" href="./css/dining.css">
+    <link rel="stylesheet" href="./css/dining.css?v=20261225c">
     <link rel="stylesheet" href="./css/footer.css">
     <script defer src="./js/top-fl-btn.js"></script>
 
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
+<link rel="stylesheet" href="./css/mobile-pages.css?v=20261225c">
+<script defer src="./js/mobile-pages.js?v=20261225c"></script>
 </head>
 
 
-<body>
+<body class="hae-mobile-page hae-mobile-dining">
 
     <!-- ==========================================================
          HEADER
@@ -718,12 +721,18 @@
 
 
                             <!-- 멤버십 -->
-                            <li class="main-menu-item main-menu-item--direct">
-
-                                <a href="./membership.html">
-                                    멤버십
-                                </a>
-
+                            <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
                             </li>
 
 
@@ -915,7 +924,7 @@
 
         <div class="sub-visual">
 
-            <img src="./images/dining_section/dining_main.png" alt="다이닝 비주얼 이미지">
+            <picture class="mobile-hero-picture"><source media="(max-width:767px)" srcset="./images/figma/mobile-pages/b3cc09ab95d67ff6.webp"><img src="./images/dining_section/dining_main.png" alt="다이닝 비주얼 이미지"></picture>
 
             <div class="inner">
 
@@ -956,7 +965,9 @@
 
 
 
-                <ul class="dining-list">
+                <article class="mobile-dining-feature hae-mobile-only"><img src="./images/dining_section/restaurant1.png" alt="밀리우 레스토랑" loading="lazy"><p class="mobile-dining-category">프렌치 · 파인다이닝</p><h3>밀리우</h3><p>제주의 숲, 곶자왈을 모티브로 한 실내 정원에 둘러싸인 이국적인 분위기에서 로컬 식재료로 완성된 깊이 있는 프렌치 파인 다이닝을 경험해보세요.</p><a class="mobile-outline-link" href="#milliou">자세히 보기 <span aria-hidden="true">→</span></a></article>
+  <nav class="mobile-dining-tabs hae-mobile-only" aria-label="다이닝 유형"><ul><li><button type="button" data-dining-filter="restaurant" aria-pressed="true">Dining</button></li><li><button type="button" data-dining-filter="bakery-bar" aria-pressed="false">Bakery &amp; Bar</button></li><li><button type="button" data-dining-filter="renewal" aria-pressed="false">Renewal</button></li></ul></nav><p class="mobile-renewal-empty hae-mobile-only" hidden>현재 별도 리뉴얼 안내가 없습니다.</p>
+<ul class="dining-list">
 
 
                     <!-- 밀리우 -->
@@ -1285,6 +1296,15 @@
 
 
     </main>
+<aside class="mobile-membership-banner hae-mobile-only" aria-labelledby="mobile-membership-title">
+  <h2 id="mobile-membership-title">Haevichi<br>Membership</h2>
+  <div class="mobile-membership-cards">
+    <a href="./membership.html#rollinghills-membership"><img src="./images/figma/0240127b09f9866d.webp" alt="롤링힐스 멤버십" loading="lazy"></a>
+    <a href="./membership.html#haevichi-membership"><img src="./images/figma/f3a2d3260ce01aa4.webp" alt="해비치 멤버십" loading="lazy"></a>
+  </div>
+  <p>해비치 멤버십과 함께 특별한 혜택을 경험해 보세요.</p>
+  <a class="mobile-outline-link" href="./membership.html">자세히 보기 <span aria-hidden="true">→</span></a>
+</aside>
 
 
 

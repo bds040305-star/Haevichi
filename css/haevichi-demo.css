@@ -302,3 +302,15 @@
  .hd-mobile-menu{display:block;background:white;position:absolute;top:60px;left:0;right:0;max-height:calc(100dvh - 120px);overflow:auto;border-bottom:1px solid #ddd;padding:8px 20px}
  .hd-mobile-menu ul{display:grid}.hd-mobile-menu a{display:block;padding:14px;border-bottom:1px solid #eee}
 }
+
+/* Booking dialog selectors: keep the original form, add breathing room before the chevron. */
+.hd-dialog-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("../images/icon/chev_down_bk.svg");
+    background-position: right 14px center;
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+    padding-right: 40px;
+}
+.hd-dialog-form .hd-field select {padding-right:40px;}

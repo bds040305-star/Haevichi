@@ -9,13 +9,16 @@
     <link rel="stylesheet" href="./font/offers-font.css">
     <link rel="stylesheet" href="./css/offers-common.css">
     <link rel="stylesheet" href="./css/header.css?v=20261225b">
-    <link rel="stylesheet" href="./css/offers.css">
+    <link rel="stylesheet" href="./css/offers.css?v=20261225c">
     <link rel="stylesheet" href="./css/footer.css">
     <script defer src="./js/top-fl-btn.js"></script>
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
+<link rel="stylesheet" href="./css/mobile-pages.css?v=20261225c">
+<script defer src="./js/mobile-pages.js?v=20261225c"></script>
 </head>
 
-<body>
+<body class="hae-mobile-page hae-mobile-offers">
     <!-- header -->
     <header class="site-header">
         <div class="header-bar">
@@ -23,9 +26,8 @@
 
                 <!-- header-left -->
                 <div class="header-left">
-                    <h1><h1 class="site-logo-heading"><a href="./index.html" class="header-logo">
+                    <h1 class="site-logo-heading"><a href="./index.html" class="header-logo">
                             <img src="./images/logo/black.png" alt="Haevichi"></a></h1>
-                    </h1>
 
                     <nav class="main-nav" id="mobile-navigation" aria-label="주요 메뉴">
                         <ul class="main-menu">
@@ -461,8 +463,18 @@
                                 </div>
                             </li>
 
-                            <li class="main-menu-item main-menu-item--direct">
-                                <a href="./membership.html">멤버십</a>
+                            <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
                             </li>
                         </ul>
 
@@ -553,10 +565,11 @@
     <!-- main -->
     <main id="main">
         <section class="offers-hero">
-            <img src="./images/offers_section/offers_main.jpg" alt="호텔 야외 수영장 카바나 이미지">
-            <h1>OFFERS</h1>
+            <picture class="mobile-hero-picture"><source media="(max-width:767px)" srcset="./images/figma/mobile-pages/d94137f8b877b247.webp"><img src="./images/offers_section/offers_main.jpg" alt="호텔 야외 수영장 카바나 이미지"></picture>
+            <h1><span class="hae-desktop-only">OFFERS</span><span class="hae-mobile-only">SPECIAL<br>OFFERS</span></h1>
         </section>
 
+        <section class="mobile-offers-intro hae-mobile-only" aria-labelledby="all-offers-title"><h2 id="all-offers-title">ALL OFFERS</h2><p>다양한 혜택과 함께 특별한 휴식을 완성해 보세요.</p><nav class="mobile-offers-tabs" aria-label="오퍼 종류"><ul><li><button type="button" data-offer-filter="all" aria-pressed="true">All</button></li><li><button type="button" data-offer-filter="hotel" aria-pressed="false">Hotel</button></li><li><button type="button" data-offer-filter="resort" aria-pressed="false">Resort</button></li><li><button type="button" data-offer-filter="dining" aria-pressed="false">Dining</button></li><li><button type="button" data-offer-filter="event" aria-pressed="false">Event</button></li><li><button type="button" data-offer-filter="wellness" aria-pressed="false">Wellness</button></li></ul></nav></section>
         <section class="offers-section hotel-section" id="package">
             <div class="offers-container">
                 <h2>Hotel Package</h2>
@@ -564,21 +577,21 @@
                     <!-- hotel card 01 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/hotel1.jpg" alt="호텔 야외 수영장 전경">
-                        <h3>[최대20％할인] Stay Cool, Stay Pool</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">호텔</p><h3>[최대20％할인] Stay Cool, Stay Pool</h3>
                         <p>맥주 TOGO + 수영장 + 카바나 + 웰니스프로그램</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small>1박 기준</small> <strong>319,550원~</strong></span></div></li>
                     <!-- Hotel card 02 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/hotel2.jpg" alt="호텔 조식 메뉴 이미지">
-                        <h3>[커피특전] Essential Stay</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">호텔 · 커피특전</p><h3>[커피특전] Essential Stay</h3>
                         <p>Room Only / Bed &amp; Breakfast 최대 20％ 할인</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small>1박 기준</small> <strong>261,800원~</strong></span></div></li>
                 </ul>
             </div>
         </section>
@@ -590,21 +603,21 @@
                     <!-- resort card 01 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/resort1.jpg" alt="리조트 야외 수영장 카바나 이미지">
-                        <h3>[최대20％할인] Stay Cool, Stay Pool</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">리조트</p><h3>[최대20％할인] Stay Cool, Stay Pool</h3>
                         <p>맥주 TOGO + 수영장 + 카바나 + 웰니스프로그램</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.01.01 ~ 2026.12.31</span><span><small>1박 기준</small> <strong>357,500원~</strong></span></div></li>
                     <!-- resort card 02 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/resort2.jpg" alt="리조트 조식 메뉴 이미지">
-                        <h3>[커피특전] Essential Stay</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">리조트 · 커피특전</p><h3>[커피특전] Essential Stay</h3>
                         <p>Room Only / Bed &amp; Breakfast 최대 20％ 할인</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small>1박 기준</small> <strong>308,500원~</strong></span></div></li>
                 </ul>
             </div>
         </section>
@@ -616,39 +629,39 @@
                     <!-- dining card 01 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/dining1.jpg" alt="애플망고 티세트 이미지">
-                        <h3>[이디] 애프터눈 티 세트</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">다이닝</p><h3>[이디] 애프터눈 티 세트</h3>
                         <p>프랑스 프리미엄 티 브랜드 '다만 프레르'와 제주 애플망고를 활용한 6가지 감성 디저트로 여유로운 오후를 선사합니다.</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small></small> <strong>65,000원~</strong></span></div></li>
                     <!-- dining card 02 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/dining2.jpg" alt="여름 칵테일 2종 이미지">
-                        <h3>[Bar99] 제주의 숲과 바다 칵테일</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">바</p><h3>[Bar99] 제주의 숲과 바다 칵테일</h3>
                         <p>제주의 울창한 숲과 푸르른 바다의 깊이를 한 잔에 담은 여름 칵테일 2종</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small></small> <strong>27,000원~</strong></span></div></li>
                     <!-- dining card 03 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/dining3.jpg" alt="애플망고 빙수 이미지">
-                        <h3>[이디] 제주 애플망고 빙수</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">다이닝</p><h3>[이디] 제주 애플망고 빙수</h3>
                         <p>부드러운 우유 얼음 위에 제주 애플망고를 풍성하게 올려 완성한 시그니처 여름 빙수</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small></small> <strong>90,000원~</strong></span></div></li>
                     <!-- dining card 04 -->
                     <li class="offers-card">
                         <img src="./images/offers_section/dining4.jpg" alt="애플망고 3종 음료 메뉴 이미지">
-                        <h3>[마고] 제주 애플망고 컬렉션</h3>
+                        <p class="mobile-offer-tag hae-mobile-only">다이닝</p><h3>[마고] 제주 애플망고 컬렉션</h3>
                         <p>제주 애플망고 생과의 시원함과 달콤함을 담아낸 3종 메뉴를 마고에서 만나보세요.</p>
                         <a href="#" class="offers-more">자세히 보기 <img class="offers-more-icon"
                                 src="./images/icon/arrow_pri.svg" alt="">
                         </a>
-                    </li>
+                    <div class="mobile-offer-meta hae-mobile-only"><span>2026.07.06 ~ 2026.08.31</span><span><small></small> <strong>20,000원~</strong></span></div></li>
                 </ul>
             </div>
         </section>
@@ -705,7 +718,17 @@
             </div>
         </section>
 
-    </main>
+    <nav class="mobile-offers-pages hae-mobile-only" aria-label="오퍼 페이지"><ul></ul></nav>
+</main>
+<aside class="mobile-membership-banner hae-mobile-only" aria-labelledby="mobile-membership-title">
+  <h2 id="mobile-membership-title">Haevichi<br>Membership</h2>
+  <div class="mobile-membership-cards">
+    <a href="./membership.html#rollinghills-membership"><img src="./images/figma/0240127b09f9866d.webp" alt="롤링힐스 멤버십" loading="lazy"></a>
+    <a href="./membership.html#haevichi-membership"><img src="./images/figma/f3a2d3260ce01aa4.webp" alt="해비치 멤버십" loading="lazy"></a>
+  </div>
+  <p>해비치 멤버십과 함께 특별한 혜택을 경험해 보세요.</p>
+  <a class="mobile-outline-link" href="./membership.html">자세히 보기 <span aria-hidden="true">→</span></a>
+</aside>
 
     <!-- footer -->
     <footer class="site-footer">

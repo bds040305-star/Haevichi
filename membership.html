@@ -5,16 +5,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>해비치 호텔&리조트 제주</title>
-    <link rel="stylesheet" href="font/fontello.css">
+    <link rel="stylesheet" href="./css/fontello.css">
     <link rel="stylesheet" href="./font/font.css">
     <link rel="stylesheet" href="css/common.css">
     <link rel="stylesheet" href="css/header.css?v=20261225b">
-    <link rel="stylesheet" href="css/membership.css">
+    <link rel="stylesheet" href="css/membership.css?v=20261225c">
     <link rel="stylesheet" href="css/footer.css">
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
+<link rel="stylesheet" href="./css/mobile-pages.css?v=20261225c">
 </head>
 
-<body>
+<body class="hae-mobile-page hae-mobile-membership">
     <!-- 1. header -->
     <header class="site-header">
         <div class="header-bar">
@@ -313,8 +315,18 @@
                                 </div>
                             </li>
 
-                            <li class="main-menu-item main-menu-item--direct">
-                                <a href="./membership.html">멤버십</a>
+                            <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
                             </li>
 
                         </ul>
@@ -416,7 +428,7 @@
             </div>
         </div> -->
         <div class="sub-visual">
-            <img src="./images/membership_section/membership_main.png" alt="해비치 호텔 멤버쉽 비쥬얼 이미지">
+            <picture class="mobile-hero-picture"><source media="(max-width:767px)" srcset="./images/figma/mobile-pages/2e01f006d1a68857.webp"><img src="./images/membership_section/membership_main.png" alt="해비치 호텔 멤버쉽 비쥬얼 이미지"></picture>
             <div class="inner">
                 <h1>MEMBERSHIP</h1>
             </div>
@@ -430,13 +442,13 @@
                 </div>
 
                 <ul class="membership-list">
-                    <li>
+                    <li id="haevichi-membership">
                         <div class="img-box">
                             <img src="./images/membership_section/haevichi.png" alt="해비치 호텔 & 리조트 제주 멤버십 카드">
                         </div>
                         <div class="text-box">
                             <p class="brand">HAEVICHI HOTEL &amp; RESORT JEJU</p>
-                            <h3>해비치 제주 멤버쉽</h3>
+                            <h3>해비치 제주 멤버십</h3>
                             <p class="detail">해비치 객실 숙박 + 조식 + 객실 주중 30% 할인은 기본, 멤버십 회원만을 위한 특전까지 누리세요.</p>
                             <div class="price-wrap">
                                 <p class="price">KRW <strong>500,000</strong></p>
@@ -444,13 +456,13 @@
                             </div>
                         </div>
                     </li>
-                    <li>
+                    <li id="rollinghills-membership">
                         <div class="img-box">
                             <img src="./images/membership_section/rollinghills.png" alt="롤링힐스 멤버십 카드">
                         </div>
                         <div class="text-box">
                             <p class="brand">ROLLING HILLS</p>
-                            <h3>롤링힐스 멤버쉽</h3>
+                            <h3>롤링힐스 멤버십</h3>
                             <p class="detail">롤링힐스 다이닝 멤버십으로 블루 사파이어와 더 키친, 더 라운지, 더 바에서 즐거운 시간을 보내세요.</p>
                             <div class="price-wrap">
                                 <p class="price">KRW <strong>420,000</strong></p>

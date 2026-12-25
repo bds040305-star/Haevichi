@@ -613,7 +613,7 @@ body {
         overflow: hidden; 
     } 
 
-    .sub-visual > img { 
+    .sub-visual img {
         position: absolute; 
         top: 0; 
         left: 0; 
@@ -834,7 +834,7 @@ body {
         height: 240px;
     }
 
-    .sub-visual > img {
+    .sub-visual img {
         width: 100%;
         height: 100%;
 
@@ -1055,7 +1055,7 @@ body {
         height: 180px;
     }
 
-    .sub-visual > img {
+    .sub-visual img {
         height: 180px;
     }
 
@@ -1157,7 +1157,7 @@ body {
         height: 200px;
     }
 
-    .sub-visual > img {
+    .sub-visual img {
         height: 200px;
     }
 

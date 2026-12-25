@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./css/facility-ss.css">
     <link rel="stylesheet" href="./css/footer.css">
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
 </head>
 
 <body>
@@ -271,8 +272,18 @@
                                 </div>
                             </li>
 
-                            <li class="main-menu-item main-menu-item--direct">
-                                <a href="./membership.html">멤버십</a>
+                            <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
                             </li>
 
                         </ul>
@@ -404,20 +415,20 @@
             <!-- 3. 이용 정보 아이콘 (슬라이드 아래로 이동) -->
             <ul class="detail-meta-list">
                 <li>
-                    <img src="./images/Group 283.svg" alt="">
+                    <img src="./images/figma/0184dc8baf5b81b7.svg" alt="">
                     <div>
                         <strong>14:00 ~ 22:00</strong>
                     </div>
                 </li>
                 <li>
-                    <img src="./images/Group 284.svg" alt="">
+                    <img src="./images/figma/614a0dd117196b52.svg" alt="">
                     <div>
                         <strong>노키즈 존</strong>
                         <span>자세한 내용은 안전규정에 상세</span>
                     </div>
                 </li>
                 <li>
-                    <img src="./images/icon/calendar.svg" alt="">
+                    <img src="./images/figma/b9c216c10e92ffa7.svg" alt="">
                     <div>
                         <strong>6/29, 9/28, 10/26</strong>
                         <span>7월, 8월 정기휴장 미진행</span>

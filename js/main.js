@@ -52,7 +52,7 @@ document.addEventListener("click", (e) => {
     // 클릭된 요소가 팝업을 열어주는 버튼(트리거)들 내부인지 확인
     const isHotelBtn = selectHotelBtn?.contains(e.target);
     const isDateBtn = selectDateBtn?.contains(e.target);
-    const isRoomTrigger = roomTrigger?.contains(e.target) || 
+    const isRoomTrigger = e.target.closest('.mobile-guest-summary') || roomTrigger?.contains(e.target) ||
                           adultTrigger?.contains(e.target) || 
                           childTrigger?.contains(e.target);
 
@@ -163,9 +163,15 @@ const updateTotalGuestCounts = () => {
 
     if (adultTotalDisplay) adultTotalDisplay.textContent = adultTotal;
     if (childTotalDisplay) childTotalDisplay.textContent = childTotal;
+    const mobileSummary = document.querySelector('#mobile-guest-value');
+    if (mobileSummary) mobileSummary.textContent = (roomCount>1 ? '객실 '+roomCount+'개 · ' : '')+'성인 '+adultTotal+'명 · 어린이 '+childTotal+'명';
 };
 
 updateTotalGuestCounts(); // 페이지 로드 시 초기값 기준으로 한 번 계산
+document.querySelector('.mobile-guest-summary')?.addEventListener('click',openRoomPopup);
+const mobilePromo = document.querySelector('#mobile-promo-code');
+mobilePromo?.addEventListener('input',()=>{if(promoInput)promoInput.value=mobilePromo.value});
+promoInput?.addEventListener('input',()=>{if(mobilePromo)mobilePromo.value=promoInput.value});
 
 // 6-2. -버튼이 최소값(성인 1, 어린이 0)일 때 색상을 Neutral-200으로 변경하는 함수
 const updateMinusButtonColor = (countWrap) => {

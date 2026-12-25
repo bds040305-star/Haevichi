@@ -3021,3 +3021,58 @@ footer {
 }
 .hae-calendar-title button:first-child:not(:disabled){background-image:url(../images/figma/calendar/5a5a608b661fb33f.svg)}
 .hae-calendar-title button:first-child:disabled{opacity:1}
+
+/* Figma mobile index (1:30215): the booking card is visible, not a hidden desktop bar. */
+.mobile-guest-summary,.mobile-book-label,.mobile-room-promo{display:none}
+@media(max-width:767px){
+ .site-header,.site-header .header-bar{height:60px;background:#fff;border-bottom:1px solid #a3a3a3}
+ .site-header .header-inner{padding-inline:20px}
+ .site-header .header-logo img{width:104px;filter:invert(1)}
+ .site-header .header-right .reservation-button{display:none}
+ .site-header .mobile-menu-icon{width:24px;height:24px}
+ .site-header .mobile-menu-open-icon{content:url("../images/figma/mobile-home/7ed8c05a94b623d3.svg")}
+ .site-header .main-nav,.site-header .mobile-menu-backdrop{top:60px}
+ .site-header .main-nav{height:calc(100dvh - 60px)}
+ main#main{padding-top:60px}
+ .main-slider-wrap{padding-top:0}
+ .main-slider-list>li .img-box{height:max(615px,calc(100svh - 60px));min-height:615px}
+ .main-slider-list>li .img-box picture,.main-slider-list>li .img-box img{display:block;width:100%;height:100%;object-fit:cover}
+ .main-slider-list>li::after{background:#0003}
+ .main-slider-list>li .text-box{padding:0 20px;width:100%;bottom:310px;z-index:2}
+ .main-slider-list>li .text-box>span{font-size:12px;font-weight:400}
+ .main-slider-list>li .text-box>strong{font-size:28px;font-weight:400;line-height:1.25;margin:8px 0 20px}
+ .main-slider-list>li .text-box>.main-slider-more>a{width:114px;height:28px;padding:4px 8px;gap:4px;font-size:10px;line-height:14px;border-width:1px;background:#fff3}
+ .main-slider-list>li .text-box>.main-slider-more>a::after{width:15px;height:15px;background:url("../images/figma/mobile-home/ad596d8d4def21da.svg") no-repeat center}
+ .main-slider-control{display:none!important}
+ .reservation-wrap{display:block;position:absolute;left:20px;right:20px;bottom:42px;width:auto;max-width:none;transform:none;background:#fff;padding:12px 15px;z-index:100;color:#171717}
+ .reservation-wrap>.re-left{display:block;font-size:12px;line-height:1.4}
+ .reservation-wrap>.re-left>div{position:static}
+ .reservation-wrap>.re-left>div:nth-child(1),.reservation-wrap>.re-left>div:nth-child(2){position:static;min-height:57px;padding:6px 8px 6px 54px;border-bottom:1px solid #d4d4d4;display:flex;flex-direction:column;justify-content:center;background-repeat:no-repeat;background-position:14px center}
+ .reservation-wrap>.re-left>div:nth-child(1){background-image:url("../images/figma/mobile-home/ef64783ec379fbff.svg")}
+ .reservation-wrap>.re-left>div:nth-child(2){background-image:url("../images/figma/mobile-home/07d4226617c101ae.svg")}
+ .reservation-wrap>.re-left .re-item-title{color:#999;font-size:12px;font-weight:400}
+ .reservation-wrap>.re-left .re-data{border:0;color:#171717;font-size:13px;font-weight:600;width:100%;min-width:0}
+ .reservation-wrap>.re-left .re-data a{display:block;min-height:24px;padding-top:2px}
+ .reservation-wrap>.re-left>.count-set-wrap{display:block}
+ .reservation-wrap>.re-left>.count-set-wrap>div:not(.room-popup),.reservation-wrap>.re-left>div:last-child{display:none}
+ .mobile-guest-summary{display:flex;flex-direction:column;gap:3px;justify-content:center;text-align:left;min-height:57px;width:100%;padding:6px 8px 6px 54px;background:url("../images/figma/mobile-home/338bfc50708d16a7.svg") no-repeat 14px center}
+ .mobile-guest-summary span{font-size:12px;color:#999}
+ .mobile-guest-summary strong{font-size:13px;font-weight:600;color:#171717}
+ .reservation-wrap>.re-right{display:block}
+ .reservation-wrap>.re-right .reservation-button{width:100%;height:36px;margin:0;font-size:12px;font-weight:600;color:#fff;background:#1a5fa1}
+ .desktop-book-label{display:none}.mobile-book-label{display:inline}
+ .reservation-wrap .hotel-popup,.reservation-wrap .date-popup,.reservation-wrap .room-popup{position:fixed!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);width:min(330px,calc(100vw - 28px))!important;max-width:none;max-height:calc(100dvh - 96px)!important;overflow:auto;padding:20px 16px!important;box-shadow:0 6px 28px #0003}
+ .reservation-wrap .hotel-popup{width:min(289px,calc(100vw - 28px))!important}
+ .reservation-wrap .date-popup .close-btn,.reservation-wrap .room-popup .close-btn,.reservation-wrap .hotel-popup .close-btn{top:8px;right:8px}
+ .hae-calendar-months{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .hae-calendar-month:nth-child(2){display:block}
+ .hae-calendar-month h3{font-size:11px}
+ .hae-calendar-days span,.hae-calendar-days button{height:24px;font-size:11px}
+ .hae-month-select-wrap::after{right:0}
+ .hae-calendar-month h3 select{padding:0 14px 0 2px;font-size:11px}
+ .hae-calendar-title button{width:18px}
+ .reservation-wrap .room-popup .item-list{display:flex;gap:12px;flex-wrap:wrap}
+ .reservation-wrap .room-popup .count-wrap{min-width:78px}
+ .mobile-room-promo{display:flex;align-items:center;gap:12px;font-size:12px;margin:12px 0}
+ .mobile-room-promo input{border:1px solid #d4d4d4;min-width:0;flex:1;height:36px;padding:6px 8px}
+}

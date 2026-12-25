@@ -13,9 +13,11 @@
   <link rel="stylesheet" href="./css/facility.css">
   <script defer src="./js/top-fl-btn.js"></script>
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
+<link rel="stylesheet" href="./css/mobile-pages.css?v=20261225c">
 </head>
 
-<body>
+<body class="hae-mobile-page hae-mobile-facility">
   <!-- header -->
 
   <header class="site-header">
@@ -315,9 +317,19 @@
                 </div>
               </li>
 
-              <li class="main-menu-item main-menu-item--direct">
-                <a href="./membership.html">멤버십</a>
-              </li>
+              <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
+                            </li>
 
             </ul>
 
@@ -414,7 +426,7 @@
 ============================================ -->
   <section class="hero">
     <div class="hero__bg" role="img" aria-label="해비치 제주 리조트 야외 수영장 전경"></div>
-    <img src="./images/facility_section/facility_main.png" alt="">
+    <picture class="mobile-hero-picture"><source media="(max-width:767px)" srcset="./images/figma/mobile-pages/3479a71236a53d47.webp"><img src="./images/facility_section/facility_main.png" alt=""></picture>
     <div class="hero__overlay"></div>
     <h1 class="hero__title">FACILITY</h1>
   </section>
@@ -450,7 +462,7 @@
 
           <div class="image-row">
             <div class="img-box img-box--half facility-card">
-              <img src="./images/facility_section/pool2.png" alt="트윈 풀 (실내)">
+              <img src="./images/facility_section/pool3.png" alt="트윈 풀 (실내)"><a class="mobile-pool-link hae-mobile-only" href="./facility-ss.html" aria-label="트윈 풀 실내 자세히 보기"></a>
               <div class="facility-card__overlay">
                 <h3 class="facility-card__title">트윈 풀 (실내)</h3>
                 <p class="facility-card__desc">유아용 풀과 자쿠지,
@@ -460,7 +472,7 @@
               </div>
             </div>
             <div class="img-box img-box--half facility-card">
-              <img src="./images/facility_section/pool3.png" alt="트윈 풀 (실외)">
+              <img src="./images/facility_section/pool2.png" alt="트윈 풀 (실외)">
               <div class="facility-card__overlay">
                 <h3 class="facility-card__title">트윈 풀 (실외)</h3>
                 <p class="facility-card__desc">제주 바다를 마주한 야외 트윈 풀에서, 파도 소리를 배경으로
@@ -508,7 +520,7 @@
           </div>
           <div class="image-row">
             <div class="img-box img-box--half facility-card">
-              <img src="./images/facility_section/fitness3.png" alt="피트니스 센터">
+              <img src="./images/facility_section/fitness4.png" alt="피트니스 센터">
               <div class="facility-card__overlay">
                 <h3 class="facility-card__title">피트니스 센터</h3>
                 <p class="facility-card__desc">최신 트레이닝 기구와 요가 운동 프로그램으로
@@ -518,7 +530,7 @@
               </div>
             </div>
             <div class="img-box img-box--half facility-card">
-              <img src="./images/facility_section/fitness4.png" alt="테니스 코트">
+              <img src="./images/facility_section/fitness3.png" alt="테니스 코트">
               <div class="facility-card__overlay">
                 <h3 class="facility-card__title">테니스 코트</h3>
                 <p class="facility-card__desc">탁 트인 자연 속에서 여유롭게 테니스를 즐길 수 있는 야외 코트로
@@ -642,6 +654,15 @@
     </section>
 
   </main>
+<aside class="mobile-membership-banner hae-mobile-only" aria-labelledby="mobile-membership-title">
+  <h2 id="mobile-membership-title">Haevichi<br>Membership</h2>
+  <div class="mobile-membership-cards">
+    <a href="./membership.html#rollinghills-membership"><img src="./images/figma/0240127b09f9866d.webp" alt="롤링힐스 멤버십" loading="lazy"></a>
+    <a href="./membership.html#haevichi-membership"><img src="./images/figma/f3a2d3260ce01aa4.webp" alt="해비치 멤버십" loading="lazy"></a>
+  </div>
+  <p>해비치 멤버십과 함께 특별한 혜택을 경험해 보세요.</p>
+  <a class="mobile-outline-link" href="./membership.html">자세히 보기 <span aria-hidden="true">→</span></a>
+</aside>
 
   <!-- footer -->
   <footer class="site-footer">

@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="./css/common.css">
     <link rel="stylesheet" href="./css/header.css?v=20261225b">
     <link rel="icon" type="image/png" href="./images/logo/favicon.png?v=1">
+<script defer src="./js/header-session.js?v=20261225c"></script>
 </head>
 
 <body>
@@ -17,9 +18,8 @@
 
                 <!-- header-left -->
                 <div class="header-left">
-                    <h1><h1 class="site-logo-heading"><a href="./index.html" class="header-logo">
+                    <h1 class="site-logo-heading"><a href="./index.html" class="header-logo">
                             <img src="./images/logo/black.png" alt="Haevichi"></a></h1>
-                    </h1>
 
                     <nav class="main-nav" id="mobile-navigation" aria-label="주요 메뉴">
                         <ul class="main-menu">
@@ -529,8 +529,18 @@
                                 </div>
                             </li>
 
-                            <li class="main-menu-item main-menu-item--direct">
-                                <a href="./membership.html">멤버십</a>
+                            <li class="main-menu-item">
+                                <a href="./membership.html" class="desktop-main-menu-link">멤버십</a>
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false" aria-controls="membership-submenu">
+                                    <span>멤버십</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+                                <div class="mega-menu membership-mega-menu" id="membership-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group"><a href="./membership.html#haevichi-membership" class="mega-menu-title">해비치 제주 멤버십</a></li>
+                                        <li class="mega-menu-group"><a href="./membership.html#rollinghills-membership" class="mega-menu-title">롤링힐스 멤버십</a></li>
+                                    </ul>
+                                </div>
                             </li>
 
                         </ul>
