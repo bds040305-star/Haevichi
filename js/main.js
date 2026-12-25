@@ -346,7 +346,7 @@ roomList?.addEventListener('click', (e) => {
  draw();
  bookBtn?.addEventListener('click',()=>{
   if(!cout||cout<=cin){if(datePop)datePop.style.display='flex';return}
-  if(Math.round((Date.parse(cout)-Date.parse(cin))/86400000)>30){alert('시연에서는 최대 30박까지 선택할 수 있어요.');return}
+  if(Math.round((Date.parse(cout)-Date.parse(cin))/86400000)>30){alert('최대 30박까지 선택할 수 있습니다.');return}
   const guests=Array.from(roomList?.querySelectorAll('.addRoom')||[]).map(room=>{const groups=room.querySelectorAll('.item-list > div');return {adults:Number(groups[0]?.querySelector('.count-wrap span')?.textContent||2),children:Number(groups[1]?.querySelector('.count-wrap span')?.textContent||0)}});
   const property=targetP?.getAttribute('value')||'hotel';
   const next={...stored,search:{property,checkin:cin,checkout:cout,guests:guests.length?guests:[{adults:2,children:0}],promo:promoInput?.value||''},compare:stored.search?.property===property?stored.compare||[]:[],room:null,plan:null,guest:null};

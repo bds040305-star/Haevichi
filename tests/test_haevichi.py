@@ -48,7 +48,7 @@ class DemoTests(unittest.TestCase):
   self.goto('reservation.html');self.click('[data-action=property][data-value=resort]')
   self.assertEqual(self.page.locator('.hd-room-card').count(),10);self.assertEqual(self.page.locator('.hd-compare-tray').count(),0)
   self.click('[data-action=search]');d=self.page.get_by_role('dialog');d.locator('select[name=property]').select_option('rolling');d.get_by_role('button',name='검색하기').click()
-  self.assertIn('객실 정보는 시연용으로 제공되지',self.page.locator('main').inner_text())
+  self.assertIn('선택한 숙소의 객실 정보가 없습니다.',self.page.locator('main').inner_text())
  def test_03_booking_complete_lookup_cancel(self):
   self.goto('reservation.html')
   self.click('[data-action=search]');d=self.page.get_by_role('dialog')
@@ -82,5 +82,5 @@ class DemoTests(unittest.TestCase):
   self.goto('room-detail.html?room=superior');self.click('[data-action=gallery][data-value="2"]')
   self.assertIn('6bca1f86eecc17db',self.page.locator('.hd-gallery-main').get_attribute('src'))
   self.click('[data-action=amenity][data-value="1"]');self.assertIn('욕조',self.page.locator('#hd-amenities').inner_text())
-  self.goto('concierge.html');self.page.get_by_role('link',name='대여/이용정보　→').first.click();self.url('happy-service.html')
+  self.goto('concierge.html');floor=self.page.locator('.hd-floor-tabs button');self.assertTrue(floor.first.is_enabled());self.assertTrue(all(floor.nth(i).is_disabled() for i in range(1,4)));self.assertNotIn('Figma',self.page.locator('main').inner_text());self.page.get_by_role('link',name='대여/이용정보　→').first.click();self.url('happy-service.html')
   self.assertIn('해피 키즈 렌탈 서비스',self.page.locator('main').inner_text())

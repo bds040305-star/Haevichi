@@ -352,3 +352,11 @@
     }
     #hd-search-form .hd-guest-counter [data-remove] { min-height: 44px; padding-inline: 16px; }
 }
+
+/* Unavailable floor information remains visible but is not an interactive destination. */
+.hd-floor-tabs button:disabled {
+    color: #a3a3a3;
+    opacity: 1;
+    cursor: default;
+}
+.hd-bottom-nav a[aria-disabled=true] { color:#9b9b9b;cursor:default;pointer-events:none; }

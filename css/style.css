@@ -3076,3 +3076,70 @@ footer {
  .mobile-room-promo{display:flex;align-items:center;gap:12px;font-size:12px;margin:12px 0}
  .mobile-room-promo input{border:1px solid #d4d4d4;min-width:0;flex:1;height:36px;padding:6px 8px}
 }
+
+/* Mobile homepage details: keep Korean words whole and align every card's content. */
+@media (max-width: 767px) {
+    .offer-list > .swiper-slide {display:flex;flex-direction:column;height:auto;min-width:0;}
+    .offer-list > li .text-box {
+        display:flex;flex-direction:column;flex:1;gap:8px;
+        height:auto;min-height:0;padding-top:12px;
+    }
+    .offer-list > li .text-box > h3 {
+        font-size:16px;line-height:1.375;font-weight:600;
+        min-height:44px;word-break:keep-all;overflow-wrap:anywhere;
+    }
+    .offer-list > li .text-box > .offer-kind {
+        margin:0;min-height:50px;gap:4px 6px;align-content:flex-start;
+        align-items:flex-start;font-size:12px;line-height:16px;
+    }
+    .offer-list > li .text-box > .offer-kind > span {
+        padding:3px 6px;max-width:100%;white-space:nowrap;
+    }
+    .offer-list > li .text-box > .detail {
+        display:block;overflow:visible;-webkit-line-clamp:unset;
+        font-size:13px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere;
+    }
+    .offer-list > li .text-box > .period {
+        position:static;margin-top:auto;padding-top:6px;
+        font-size:11px;line-height:1.45;overflow-wrap:anywhere;
+    }
+    .room-type-wrap > div > ul .text-box {
+        flex-direction:column;align-items:stretch;gap:24px;
+        padding-top:20px;
+    }
+    .room-type-wrap > div > ul .text-box > .left {width:100%;min-width:0;}
+    .room-type-wrap > div > ul .text-box > .left h3 {
+        font-size:24px;line-height:1.25;word-break:keep-all;
+    }
+    .room-type-wrap > div > ul .text-box > .left h3 + p {
+        font-size:14px;line-height:1.6;margin:12px 0 20px;
+        max-width:100%;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;
+    }
+    .room-type-wrap > div > ul .text-box > .left > div {
+        display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;
+        width:100%;max-width:420px;
+    }
+    .room-type-wrap > div > ul .text-box > .left .btn {min-width:0;}
+    .room-type-wrap > div > ul .text-box > .left .btn > a {
+        width:100%;min-height:44px;display:flex;justify-content:space-between;align-items:center;
+        padding:8px 12px;gap:4px;font-size:14px;line-height:20px;white-space:nowrap;
+    }
+    .room-type-wrap > div > ul .text-box > .left .btn > a::after {
+        width:20px;height:20px;flex:0 0 20px;background-size:contain;background-position:center;
+    }
+    .room-type-wrap > div > ul .text-box > .right .room-info-list {
+        grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+    }
+}
+@media (max-width:360px) {
+    .offer-list > li .text-box > h3,.offer-list > li .text-box > .offer-kind {min-height:0;}
+}
+@media (min-width:361px) and (max-width:767px) {
+    .offer-list > li .text-box > .offer-kind { min-height:28px; }
+    .offer-list > li:nth-child(-n+4) .text-box > .offer-kind { min-height:50px; }
+    .offer-list > li .text-box > .detail { min-height:60px; }
+    .offer-list > li .text-box > .period { margin-top:0;padding-top:4px; }
+}
+@media (min-width:361px) and (max-width:389px) {
+    .offer-list > li .text-box > .detail { min-height:84px; }
+}
