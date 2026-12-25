@@ -445,3 +445,17 @@
 .hd-detail-compare-list button{flex:0 0 44px;height:44px;font-size:20px;background:#f8f8f8;color:#171717;border:0;cursor:pointer}
 .hd-detail-tray .hd-btn{margin-top:8px;min-height:44px;font-size:14px}
 @media(max-width:767px){.hd-book-panel .hd-detail-tray{padding-top:12px;margin-top:16px}.hd-detail-tray .hd-btn{min-height:44px;font-size:14px}}
+
+/* Put decision-making fields above the fold rather than letting the room photos dominate the comparison. */
+@media(min-width:768px){
+  .hd-page-compare .hd-page-title{padding:40px 0 28px}
+  .hd-page-compare .hd-page-title h2{font-size:56px}
+  .hd-page-compare .hd-page-title p{font-size:20px;margin-top:8px}
+  .hd-page-compare .hd-search-summary{padding:8px 0;margin-bottom:0}
+  .hd-page-compare .hd-compare-table{margin:8px 0 32px}
+  .hd-page-compare .hd-compare-table caption{padding:8px 0}
+  .hd-page-compare .hd-compare-table th,.hd-page-compare .hd-compare-table td{padding:10px 12px}
+  .hd-page-compare .hd-compare-table thead th{padding-block:12px}
+  .hd-page-compare .hd-compare-table img{display:block;width:min(100%,280px);aspect-ratio:16/9;height:auto;margin:0 auto 8px;object-fit:cover}
+  .hd-page-compare .hd-compare-table tr:last-child .hd-btn{min-height:44px}
+}
