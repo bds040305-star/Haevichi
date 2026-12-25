@@ -111,3 +111,6 @@ iframe {
 }
 /* focus : 자신한테 포커스가 들어간거
 focus-within : 자신뿐 아니라 후손한테 */
+/* Existing team header: semantic logo heading keeps the original visual dimensions. */
+.site-logo-heading{display:flex;align-items:center;flex:none;margin:0;font-size:inherit;line-height:1}
+.site-logo-heading .header-logo{display:block}

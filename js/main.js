@@ -274,29 +274,46 @@ roomList?.addEventListener('click', (e) => {
     updateTotalGuestCounts();
 });
 
-// 11. 예약하기 버튼 클릭 이벤트
-bookBtn?.addEventListener('click', () => {
-    const rooms = [...(roomList?.querySelectorAll('.addRoom') ?? [])].map(room => {
-        const groups = room.querySelectorAll('.item-list > div');
-        return {
-            객실: room.querySelector('p')?.textContent,
-            성인: groups[0]?.querySelector('.count-wrap span')?.textContent,
-            어린이: groups[1]?.querySelector('.count-wrap span')?.textContent
-        };
-    });
 
-    const reservationInfo = {
-        '호텔/리조트': targetA?.textContent,
-        '호텔/리조트 값': targetP?.getAttribute('value'),
-        '체크인/체크아웃': document.querySelector('.re-data.select-date a')?.textContent,
-        '객실 수': roomCountDisplay?.textContent,
-        '성인 총 인원': adultTotalDisplay?.textContent,
-        '어린이 총 인원': childTotalDisplay?.textContent,
-        '객실별 인원': rooms,
-        '프로모션코드': promoInput?.value
-    };
-
-    console.log('예약하기 클릭 - 선택된 값:', reservationInfo);
-
-    
-});
+// 11. 실제 전송 없는 포트폴리오 예약 조건 연결.
+(() => {
+ const $=(sel,root=document)=>root.querySelector(sel), $$=(sel,root=document)=>Array.from(root.querySelectorAll(sel));
+ const format=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+ const today=format(new Date());
+ const plus=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return format(d)};
+ const stored=(()=>{try{return JSON.parse(sessionStorage.getItem('haevichi-demo-v1')||'{}')}catch{return {}}})();
+ let cin=stored.search?.checkin>=today?stored.search.checkin:plus(today,1),cout=stored.search?.checkout>cin?stored.search.checkout:plus(cin,2), selecting='in';
+ let month=new Date(cin+'T12:00:00');month.setDate(1);
+ const calendar=$('#hae-home-calendar');
+ function label(s){const d=new Date(s+'T12:00:00');return s.replaceAll('-','.')+' ('+'일월화수목금토'[d.getDay()]+')'}
+ function showDates(){
+  if($('.check-in strong',document))$('.check-in strong').textContent=label(cin);
+  if($('.check-out strong',document))$('.check-out strong').textContent=cout?label(cout):'체크아웃 선택';
+  if(selectDateBtn)selectDateBtn.textContent=label(cin)+(cout?' - '+label(cout):'');
+ }
+ function draw(){
+  if(!calendar)return;
+  const renderMonth=m=>{
+   const y=m.getFullYear(),n=m.getMonth(),first=new Date(y,n,1).getDay(),days=new Date(y,n+1,0).getDate();
+   let s='<section class="hae-calendar-month"><h3>'+y+'년 '+(n+1)+'월</h3><div class="hae-calendar-days">'+['일','월','화','수','목','금','토'].map(n=>'<span>'+n+'</span>').join('')+'<span></span>'.repeat(first);
+   for(let i=1;i<=days;i++){const v=format(new Date(y,n,i));s+='<button type="button" data-date="'+v+'" aria-label="'+v+'" aria-pressed="'+(v===cin||v===cout)+'" class="'+(cout&&v>cin&&v<cout?'in-range':'')+'" '+(v<today?'disabled':'')+'>'+i+'</button>'}
+   return s+'</div></section>'
+  };
+  const next=new Date(month.getFullYear(),month.getMonth()+1,1);
+  calendar.innerHTML='<div class="hae-calendar-title"><button type="button" data-month="-1" aria-label="이전 달">‹</button><strong>체크인 / 체크아웃</strong><button type="button" data-month="1" aria-label="다음 달">›</button></div><div class="hae-calendar-months">'+renderMonth(month)+renderMonth(next)+'</div><p class="hae-calendar-message">'+(selecting==='in'?'체크인 날짜를 선택하세요.':'체크아웃 날짜를 선택하세요.')+'</p>';
+  showDates();
+  if(dateSelectBtn)dateSelectBtn.disabled=!cout||cout<=cin;
+ }
+ calendar?.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.month){month=new Date(month.getFullYear(),month.getMonth()+Number(b.dataset.month),1);draw();return}const d=b.dataset.date;if(!d)return;if(selecting==='in'){cin=d;cout='';selecting='out'}else if(d<=cin){cin=d;cout='';selecting='out'}else{cout=d;selecting='in'}draw()});
+ if(stored.search?.property&&targetP){const btn=Array.from(hotelBtns).find(x=>x.value===stored.search.property);if(btn){hotelBtns.forEach(x=>x.classList.toggle('on',x===btn));targetP.setAttribute('value',btn.value);targetA.textContent=btn.textContent}}
+ draw();
+ bookBtn?.addEventListener('click',()=>{
+  if(!cout||cout<=cin){if(datePop)datePop.style.display='flex';return}
+  if(Math.round((Date.parse(cout)-Date.parse(cin))/86400000)>30){alert('시연에서는 최대 30박까지 선택할 수 있어요.');return}
+  const guests=Array.from(roomList?.querySelectorAll('.addRoom')||[]).map(room=>{const groups=room.querySelectorAll('.item-list > div');return {adults:Number(groups[0]?.querySelector('.count-wrap span')?.textContent||2),children:Number(groups[1]?.querySelector('.count-wrap span')?.textContent||0)}});
+  const property=targetP?.getAttribute('value')||'hotel';
+  const next={...stored,search:{property,checkin:cin,checkout:cout,guests:guests.length?guests:[{adults:2,children:0}],promo:promoInput?.value||''},compare:stored.search?.property===property?stored.compare||[]:[],room:null,plan:null,guest:null};
+  try{sessionStorage.setItem('haevichi-demo-v1',JSON.stringify(next))}catch{}
+  location.href='./reservation.html';
+ });
+})();
