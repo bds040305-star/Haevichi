@@ -14,7 +14,8 @@
       filters.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.offerFilter===filter)));
       pages.replaceChildren(...Array.from({length:count},(_,i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=i+1;b.setAttribute('aria-label','오퍼 '+(i+1)+' 페이지');if(i+1===page)b.setAttribute('aria-current','page');b.addEventListener('click',()=>{page=i+1;draw();document.querySelector('.mobile-offers-intro').scrollIntoView({behavior:'smooth',block:'start'})});li.append(b);return li}));
     }
-    filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.offerFilter;page=1;draw()}));draw();
+    function selectHash(){const target=cards.find(x=>'#'+x.card.id===location.hash);if(target&&target.type){filter=target.type;page=1;draw();requestAnimationFrame(()=>target.card.scrollIntoView({block:'start'}));}else{const section=document.getElementById(location.hash.slice(1));const type=section?.className.match(/(hotel|resort|dining|event|wellness)-section/)?.[1];if(type){filter=type;page=1;}draw();if(section)requestAnimationFrame(()=>section.scrollIntoView({block:'start'}));}}
+    filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.offerFilter;page=1;draw()}));selectHash();window.addEventListener('hashchange',selectHash);
   }
   const dining=[...document.querySelectorAll('[data-dining-filter]')];
   if(dining.length){
@@ -25,6 +26,7 @@
       empty.hidden=value!=='renewal';
       dining.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.diningFilter===value)));
     }
-    dining.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.diningFilter)));choose('restaurant');
+    function chooseHash(){const target=document.getElementById(location.hash.slice(1));choose(target&&bakery.contains(target)?'bakery-bar':'restaurant');if(target)requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}
+    dining.forEach(b=>b.addEventListener('click',()=>choose(b.dataset.diningFilter)));chooseHash();window.addEventListener('hashchange',chooseHash);
   }
 })();

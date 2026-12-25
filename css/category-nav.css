@@ -1,0 +1,9 @@
+/* Detail-level sibling navigation shared by Facilities and Concierge. */
+.hae-category-nav{margin:0 0 40px;color:#171717}
+.hae-category-nav ul{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;list-style:none;margin:0;padding:0}
+.hae-category-nav li{margin:0;padding:0;min-width:0}
+.hae-category-nav a,.hae-category-nav span[aria-current="page"]{display:inline-flex;align-items:center;min-height:44px;padding:6px 0;font-size:18px;line-height:1.5;color:#737373;text-decoration:none;white-space:normal;word-break:keep-all}
+.hae-category-nav span[aria-current="page"]{font-weight:700;color:#171717}
+.hae-category-nav a:hover{color:#171717;text-decoration:underline;text-underline-offset:5px}
+.hae-category-nav a:focus-visible{outline:2px solid #1a5fa1;outline-offset:4px}
+@media(max-width:767px){.hae-category-nav{margin-bottom:28px}.hae-category-nav ul{gap:2px 18px}.hae-category-nav a,.hae-category-nav span[aria-current="page"]{font-size:14px;min-height:44px}}

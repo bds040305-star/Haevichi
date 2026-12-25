@@ -43,10 +43,10 @@
     },{passive:true});
     const el=(tag,content,cls)=>{const n=document.createElement(tag);if(content)n.textContent=content;if(cls)n.className=cls;return n;};
     const meta = byId('facility-meta');
-    const icons={'운영시간':'0184dc8baf5b81b7.svg','위치':'b9c216c10e92ffa7.svg','이용 대상':'614a0dd117196b52.svg'};
+    const icons={'운영시간':'./images/figma/0184dc8baf5b81b7.svg','운영 일정':'./images/figma/b9c216c10e92ffa7.svg','위치':'./images/icon/location_bk.svg','이용 대상':'./images/icon/person.svg'};
     for(const [label,value] of data.fields.filter(([label])=>icons[label])) {
         const li=el('li'),img=el('img'),box=el('div');
-        img.src='./images/figma/'+icons[label];img.alt='';
+        img.src=icons[label];img.alt='';
         box.append(el('strong',value),el('span',label));li.append(img,box);meta.append(li);
     }
     if(!meta.children.length)meta.hidden=true;

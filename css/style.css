@@ -3184,3 +3184,7 @@ footer {
  .facility-list-wrap>div>ul>li .text-box .detail{display:block;overflow:visible;white-space:normal;font-size:13px;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
  .facility-list-wrap>div>ul>li .text-box .btn{margin-top:4px}
 }
+
+/* Clear, legible reservation controls even over a bright hero image. */
+@media(min-width:768px){.reservation-wrap{background:rgba(0,0,0,.68)}.reservation-wrap>.re-left .re-data,.reservation-wrap>.re-left .re-data a,.reservation-wrap>.re-left .re-item-title{color:#fff}.reservation-wrap>.re-left .re-data input::placeholder{color:#f2f2f2;opacity:1}.reservation-wrap .re-data.select-room,.reservation-wrap .re-data.select-adult,.reservation-wrap .re-data.select-child{text-align:left;min-height:32px;background:transparent;cursor:pointer;display:block}}
+@media(max-width:767px){.reservation-wrap>.re-left .re-item-title{color:#525252;font-size:13px}.reservation-wrap>.re-left .re-data{font-size:14px}.reservation-wrap>.re-right .reservation-button{min-height:44px;font-size:14px}}

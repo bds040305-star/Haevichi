@@ -430,3 +430,8 @@
 .hd-gallery-next::after{transform:rotate(45deg);margin-left:-4px}
 .hd-gallery-prev::after{transform:rotate(-135deg);margin-left:4px}
 @media(max-width:767px){.hd-gallery-prev::after,.hd-gallery-next::after{width:11px;height:11px;border-width:2.5px}}
+
+/* Comparison and decision clarity */
+.hd-book-panel [data-detail-compare][aria-pressed="true"]{background:#edf3f9;color:#1a5fa1;border-color:#1a5fa1;font-weight:600}
+.hd-compare-mismatch{color:#525252;margin:0 0 8px;font-size:14px;line-height:1.5}
+@media(max-width:767px){.hd-compare-table{font-size:13px}.hd-compare-table th:first-child,.hd-compare-table td:first-child{width:64px}.hd-compare-table .hd-btn{font-size:12px;min-height:44px;line-height:1.4}.hd-compare-mismatch{font-size:12px}.hd-compare-tray .hd-btn{min-height:40px;font-size:12px}.hd-compare-slot button{min-width:28px;min-height:28px}}
