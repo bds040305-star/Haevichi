@@ -49,6 +49,11 @@
   const totals=(s=state.search)=>({rooms:s.guests.length,adults:s.guests.reduce((n,g)=>n+Number(g.adults),0),children:s.guests.reduce((n,g)=>n+Number(g.children),0)});
   const validSearch=s=>s&&propNames[s.property]&&s.checkin>=today()&&s.checkout>s.checkin&&nights(s.checkin,s.checkout)<=30&&Array.isArray(s.guests)&&s.guests.length>=1&&s.guests.length<=4&&s.guests.every(g=>g.adults>=1&&g.adults<=4&&g.children>=0&&g.children<=3&&g.adults+g.children<=4);
   if(!validSearch(state.search)){state.search=initial().search;save()}
+  if(page==='reservation'&&q.has('checkin')&&q.has('checkout')){
+    let guests=state.search.guests;try{if(q.has('guests'))guests=JSON.parse(q.get('guests'))}catch{}
+    const fromURL={property:q.get('property')||state.search.property,checkin:q.get('checkin'),checkout:q.get('checkout'),guests,promo:q.get('promo')||''};
+    if(validSearch(fromURL)){state.search=fromURL;save()}
+  }
   if(q.has('property')&&propNames[q.get('property')]){state.search.property=q.get('property');save()}
   if(q.has('room')&&getRoom(q.get('room'))){const r=getRoom(q.get('room'));state.room=r.id;state.search.property=r.property;save()}
   const selected=()=>getRoom(state.room)||roomData[0];
@@ -256,5 +261,8 @@
     }
   });
   render();
+  if(page==='reservation'&&q.get('search')==='1'){
+    q.delete('search');history.replaceState(null,'',safeURL('reservation.html',Object.fromEntries(q)));openSearch();
+  }
   if(page==='reservation'&&q.get('plan')==='1'&&openedRoom){requestAnimationFrame(()=>document.querySelector('[data-room=\"'+openedRoom+'\"]')?.scrollIntoView({block:'start'}))}
 })();

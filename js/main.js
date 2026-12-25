@@ -96,13 +96,27 @@ hotelBtns.forEach(btn => {
     });
 });
 
+function placeDatePopup(){
+    if(!datePop||datePop.style.display!=="flex")return;
+    const bar=document.querySelector('.reservation-wrap'), header=document.querySelector('.site-header');
+    if(!bar)return;
+    const br=bar.getBoundingClientRect(), top=(header?.getBoundingClientRect().bottom||0)+8;
+    const room=Math.max(220,window.innerHeight-top-16);
+    datePop.style.maxHeight=room+'px';
+    const h=Math.min(datePop.scrollHeight,room);
+    const y=Math.max(top,Math.min(br.top-h,window.innerHeight-h-8));
+    datePop.style.bottom=(br.bottom-y-h)+'px';
+}
+window.addEventListener('resize',placeDatePopup,{passive:true});
+window.addEventListener('scroll',placeDatePopup,{passive:true});
+
 // 4. 날짜 선택 열릴 팝업 팝업창 열기
 selectDateBtn?.addEventListener("click", (e) => {
     e.preventDefault(); // a 태그의 기본 스크롤 이동 동작 방지
     closeAllPopups();   // 다른 팝업 닫기
     if (datePop) {
-        datePop.style.left = "300px"; // 날짜 팝업 left 위치 지정
         datePop.style.display = "flex";
+        placeDatePopup();
     }
 });
 
@@ -196,8 +210,8 @@ roomList?.querySelectorAll('.addRoom').forEach(updateCounterButtonsInRoom);
 selectCompleteBtn?.addEventListener("click", () => {
     closeAllPopups();            // 모든 팝업 일단 닫기
     if (datePop) {
-        datePop.style.left = "300px"; // 날짜 팝업 left 위치 지정
-        datePop.style.display = "flex"; // 날짜 팝업만 열기
+        datePop.style.display = "flex";
+        placeDatePopup();
     }
 });
 
@@ -285,26 +299,43 @@ roomList?.addEventListener('click', (e) => {
  let cin=stored.search?.checkin>=today?stored.search.checkin:plus(today,1),cout=stored.search?.checkout>cin?stored.search.checkout:plus(cin,2), selecting='in';
  let month=new Date(cin+'T12:00:00');month.setDate(1);
  const calendar=$('#hae-home-calendar');
- function label(s){const d=new Date(s+'T12:00:00');return s.replaceAll('-','.')+' ('+'일월화수목금토'[d.getDay()]+')'}
+ function label(s){const d=new Date(s+'T12:00:00');return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ('+'일월화수목금토'[d.getDay()]+')'}
  function showDates(){
   if($('.check-in strong',document))$('.check-in strong').textContent=label(cin);
   if($('.check-out strong',document))$('.check-out strong').textContent=cout?label(cout):'체크아웃 선택';
   if(selectDateBtn)selectDateBtn.textContent=label(cin)+(cout?' - '+label(cout):'');
  }
- function draw(){
+ const monthBase=new Date(today+'T12:00:00');monthBase.setDate(1);
+ const addMonth=(m,n)=>new Date(m.getFullYear(),m.getMonth()+n,1);
+ const monthKey=m=>m.getFullYear()+'-'+String(m.getMonth()+1).padStart(2,'0');
+ const monthLabel=m=>monthKey(m).replace('-','.');
+ let confirmed={cin,cout};
+ function draw(focusDate){
   if(!calendar)return;
-  const renderMonth=m=>{
+  const renderMonth=(m,offset)=>{
    const y=m.getFullYear(),n=m.getMonth(),first=new Date(y,n,1).getDay(),days=new Date(y,n+1,0).getDate();
-   let s='<section class="hae-calendar-month"><h3>'+y+'년 '+(n+1)+'월</h3><div class="hae-calendar-days">'+['일','월','화','수','목','금','토'].map(n=>'<span>'+n+'</span>').join('')+'<span></span>'.repeat(first);
-   for(let i=1;i<=days;i++){const v=format(new Date(y,n,i));s+='<button type="button" data-date="'+v+'" aria-label="'+v+'" aria-pressed="'+(v===cin||v===cout)+'" class="'+(cout&&v>cin&&v<cout?'in-range':'')+'" '+(v<today?'disabled':'')+'>'+i+'</button>'}
+   const options=Array.from({length:25},(_,i)=>addMonth(monthBase,i+offset)).map(d=>'<option value="'+monthKey(d)+'" '+(monthKey(d)===monthKey(m)?'selected':'')+'>'+monthLabel(d)+'</option>').join('');
+   let s='<section class="hae-calendar-month"><h3><span class="hae-month-select-wrap"><select data-month-select="'+offset+'" aria-label="'+(offset?'다음 달 선택':'첫 달 선택')+'">'+options+'</select></span></h3><div class="hae-calendar-days">'+['일','월','화','수','목','금','토'].map((n,i)=>'<span class="'+(i===0?'sunday':'')+'">'+n+'</span>').join('')+'<span aria-hidden="true"></span>'.repeat(first);
+   for(let i=1;i<=days;i++){const v=format(new Date(y,n,i)),sun=new Date(y,n,i).getDay()===0;const cls=[sun?'sunday':'',cout&&v>cin&&v<cout?'in-range':''].join(' ');s+='<button type="button" data-date="'+v+'" aria-label="'+v+'" aria-pressed="'+(v===cin||v===cout)+'" class="'+cls+'" '+(v<today?'disabled':'')+'>'+i+'</button>'}
    return s+'</div></section>'
   };
-  const next=new Date(month.getFullYear(),month.getMonth()+1,1);
-  calendar.innerHTML='<div class="hae-calendar-title"><button type="button" data-month="-1" aria-label="이전 달">‹</button><strong>체크인 / 체크아웃</strong><button type="button" data-month="1" aria-label="다음 달">›</button></div><div class="hae-calendar-months">'+renderMonth(month)+renderMonth(next)+'</div><p class="hae-calendar-message">'+(selecting==='in'?'체크인 날짜를 선택하세요.':'체크아웃 날짜를 선택하세요.')+'</p>';
+  const next=addMonth(month,1),atStart=monthKey(month)<=monthKey(monthBase),atEnd=monthKey(month)>=monthKey(addMonth(monthBase,24));
+  calendar.innerHTML='<div class="hae-calendar-title"><button type="button" data-month="-1" aria-label="이전 달" '+(atStart?'disabled':'')+'></button><button type="button" data-month="1" aria-label="다음 달" '+(atEnd?'disabled':'')+'></button></div><div class="hae-calendar-months">'+renderMonth(month,0)+renderMonth(next,1)+'</div><p class="hae-calendar-message" role="status">'+(cout?label(cin)+' – '+label(cout):label(cin)+' · 체크아웃 날짜를 선택하세요.')+'</p>';
   showDates();
-  if(dateSelectBtn)dateSelectBtn.disabled=!cout||cout<=cin;
+  if(dateSelectBtn)dateSelectBtn.disabled=!cout||cout<=cin||Math.round((Date.parse(cout)-Date.parse(cin))/86400000)>30;
+  placeDatePopup();
+  if(focusDate)calendar.querySelector('[data-date="'+focusDate+'"]')?.focus({preventScroll:true});
  }
- calendar?.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.month){month=new Date(month.getFullYear(),month.getMonth()+Number(b.dataset.month),1);draw();return}const d=b.dataset.date;if(!d)return;if(selecting==='in'){cin=d;cout='';selecting='out'}else if(d<=cin){cin=d;cout='';selecting='out'}else{cout=d;selecting='in'}draw()});
+ calendar?.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.month){month=addMonth(month,Number(b.dataset.month));draw();calendar.querySelector('[data-month="'+b.dataset.month+'"]')?.focus();return}const d=b.dataset.date;if(!d)return;if(selecting==='in'){cin=d;cout='';selecting='out'}else if(d<=cin){cin=d;cout='';selecting='out'}else{cout=d;selecting='in'}draw(d)});
+ calendar?.addEventListener('change',e=>{const x=e.target.closest('[data-month-select]');if(!x)return;const date=new Date(x.value+'-01T12:00:00');month=addMonth(date,-Number(x.dataset.monthSelect));draw();calendar.querySelector('[data-month-select="'+x.dataset.monthSelect+'"]')?.focus()});
+ function resetDraft(){({cin,cout}=confirmed);month=new Date(cin+'T12:00:00');month.setDate(1);selecting='in';draw()}
+ selectDateBtn?.addEventListener('click',resetDraft);
+ selectCompleteBtn?.addEventListener('click',resetDraft);
+ dateSelectBtn?.addEventListener('click',()=>{if(!dateSelectBtn.disabled){confirmed={cin,cout};showDates()}});
+ function cancelDates(){resetDraft();if(datePop)datePop.style.display='none';selectDateBtn?.focus()}
+ datePop?.querySelector('.hae-date-cancel')?.addEventListener('click',cancelDates);
+ closedateBtn?.addEventListener('click',cancelDates);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&datePop?.style.display==='flex')cancelDates()});
  if(stored.search?.property&&targetP){const btn=Array.from(hotelBtns).find(x=>x.value===stored.search.property);if(btn){hotelBtns.forEach(x=>x.classList.toggle('on',x===btn));targetP.setAttribute('value',btn.value);targetA.textContent=btn.textContent}}
  draw();
  bookBtn?.addEventListener('click',()=>{
@@ -314,6 +345,7 @@ roomList?.addEventListener('click', (e) => {
   const property=targetP?.getAttribute('value')||'hotel';
   const next={...stored,search:{property,checkin:cin,checkout:cout,guests:guests.length?guests:[{adults:2,children:0}],promo:promoInput?.value||''},compare:stored.search?.property===property?stored.compare||[]:[],room:null,plan:null,guest:null};
   try{sessionStorage.setItem('haevichi-demo-v1',JSON.stringify(next))}catch{}
-  location.href='./reservation.html';
+  const params=new URLSearchParams({property,checkin:cin,checkout:cout,guests:JSON.stringify(next.search.guests),promo:next.search.promo});
+  location.href='./reservation.html?'+params;
  });
 })();

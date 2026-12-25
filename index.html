@@ -11,10 +11,10 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-bundle.min.css" />
     <link rel="stylesheet" href="./css/footer.css">
     <link rel="stylesheet" href="./css/common.css">
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css?v=20261225b">
     <link rel="stylesheet" href="./css/offers-slider.css">
     <link rel="stylesheet" href="./font/font.css">
-    <script defer src="./js/main.js?v=20261225a"></script>
+    <script defer src="./js/main.js?v=20261225b"></script>
     <script defer src="./js/top-fl-btn.js"></script>
 </head>
 
@@ -794,7 +794,7 @@
 
 
                     <!-- 예약 -->
-                    <a href="./reservation.html" class="reservation-button">
+                    <a href="./reservation.html?search=1" class="reservation-button">
                         예약하기
                     </a>
 
@@ -896,16 +896,13 @@
                     </div>
                     <div>
                         <p class="re-item-title">체크인/체크아웃</p>
-                        <p class="re-data select-date"><a href="#">2026.9.24 (목) - 2026.9.29 (화)</a></p>
-                        <div class="date-popup pop">
+                        <p class="re-data select-date"><a href="#">날짜 선택</a></p>
+                        <div class="date-popup pop" role="dialog" aria-label="체크인 / 체크아웃">
                             <button type="button" class="close-btn" aria-label="닫기"></button>
-                            <div class="popup-title">
-                                <div class="check-in"><span>체크인</span><strong>2026.9.24 (목)</strong></div>
-                                <div class="check-out"><span>체크아웃</span><strong>2026.9.29 (화)</strong></div>
-                            </div>
+                            <h2 class="hae-date-heading">체크인 / 체크아웃</h2>
                             <div class="hae-home-calendar" id="hae-home-calendar" aria-label="체크인·체크아웃 날짜 선택"></div>
                             <ul class="btn-list">
-                                <li><button class="popup-btn select-btn">선택완료</button></li>
+                                <li><button type="button" class="hae-date-cancel">취소</button></li><li><button type="button" class="popup-btn select-btn">인원선택</button></li>
                             </ul>
                         </div>
                     </div>
@@ -2292,11 +2289,7 @@
         // "about Haevichi" 태그(.main-slider-more) 바로 아래에
         // Prev / Progress bar / Next 컨트롤을 항상 붙여주는 함수.
         //
-        // resize/load 이벤트나 ResizeObserver에 기대는 방식은 devtools
-        // 기기 툴바 전환처럼 이벤트 발생 타이밍이 브라우저/상황마다 달라지는
-        // 환경에서 100% 보장이 안 된다. 그래서 매 프레임(requestAnimationFrame)마다
-        // 위치를 계속 재계산하는 상시 동기화 방식으로 변경 — 이벤트를 "감지"하는 게
-        // 아니라 애초에 항상 맞는 위치를 유지시키므로 어떤 타이밍 이슈도 발생할 수 없다.
+        // 슬라이드 변경 및 화면 크기 변경 시에만 위치를 다시 계산한다.
         (function () {
             var wrap = document.querySelector('.main-slider-wrap');
             var control = document.querySelector('.main-slider-control');
@@ -2338,10 +2331,15 @@
                     }
                 }
 
-                requestAnimationFrame(syncPosition);
             }
 
-            requestAnimationFrame(syncPosition);
+            const refresh = () => requestAnimationFrame(syncPosition);
+            window.addEventListener("resize", refresh);
+            window.addEventListener("load", refresh);
+            if (document.fonts) document.fonts.ready.then(refresh);
+            mainSwiper.on("slideChangeTransitionEnd", refresh);
+            if (typeof ResizeObserver !== "undefined") new ResizeObserver(refresh).observe(wrap);
+            refresh();
         })();
 
         function centerSliderButtons(imgBox, prevBtn, nextBtn) {

@@ -417,7 +417,7 @@ body.menu-open {
 
 
 /* tablet */
-@media screen and (max-width: 1280px) {
+@media screen and (max-width: 1279px) {
 
     .site-header {
         height: 60px;
@@ -831,3 +831,26 @@ body.menu-open {
         padding-inline: 16px;
     }
 }
+/* Shared responsive header: keep primary and utility menus in separate flex groups. */
+@media (min-width:1280px) {
+    .site-header .header-inner {gap:24px;}
+    .site-header .header-left, .site-header .header-right,
+    .site-header .main-nav, .site-header .main-menu-item {flex-shrink:0;}
+    .site-header .main-menu-item--direct:hover>a,
+    .site-header .main-menu-item--direct:focus-within>a {font-weight:inherit;color:inherit;}
+    .site-header .main-menu-item--direct>a {font-weight:500!important;}
+    .site-header .main-menu-item--direct:hover>a,
+    .site-header .main-menu-item--direct>a:focus-visible {text-decoration:underline;text-underline-offset:5px;}
+}
+@media (min-width:1280px) and (max-width:1599px) {
+    .site-header .header-inner {width:calc(100% - 64px);gap:16px;}
+    .site-header .header-left {gap:24px;}
+    .site-header .main-menu {gap:18px;}
+    .site-header .main-menu-item>a {font-size:16px;}
+    .site-header .utility-menu {gap:4px;}
+    .site-header .utility-menu a {padding:4px;}
+    .site-header .language-selector {margin-left:8px;width:60px;}
+    .site-header .language-button {width:60px;}
+    .site-header .header-right .reservation-button {width:144px;height:48px;margin-left:8px;font-size:18px;}
+}
+@media(min-width:1280px){.site-header .main-menu-item--direct>a,.site-header .main-menu-item--direct:hover>a,.site-header .main-menu-item--direct:focus-within>a {color:var(--Neutral-900);font-weight:600!important}}
