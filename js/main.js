@@ -180,16 +180,18 @@ const updateMinusButtonColor = (countWrap) => {
     const isChild = countWrap.parentElement.querySelector('strong')?.textContent.trim() === '어린이';
     const minCount = isChild ? 0 : 1; // 어린이 최소 0명 / 성인 최소 1명
 
-    if (minusBtn) minusBtn.style.color = count <= minCount ? 'var(--Neutral-200)' : ''; // 최소값이면 회색, 아니면 기본색 복원
+    if (minusBtn) {minusBtn.disabled=count<=minCount;minusBtn.style.color = count <= minCount ? 'var(--Neutral-200)' : '';} // 최소값이면 회색, 아니면 기본색 복원
 };
 
 // 6-4. +버튼이 최대값(성인/어린이 모두 2명)일 때 색상을 Neutral-200으로 변경하는 함수
 const updatePlusButtonColor = (countWrap) => {
     const plusBtn = countWrap.querySelector('button:last-of-type'); // + 버튼
     const count = parseInt(countWrap.querySelector('span')?.textContent, 10) || 0;
-    const maxCount = 2; // 성인/어린이 모두 최대 2명
+    const siblingCount=Array.from(countWrap.closest('.item-list')?.querySelectorAll('.count-wrap span')||[]).reduce((n,x)=>n+(Number(x.textContent)||0),0)-count;
+    const isChild=countWrap.parentElement.querySelector('strong')?.textContent.trim()==='어린이';
+    const maxCount=Math.min(isChild?5:4,6-siblingCount);
 
-    if (plusBtn) plusBtn.style.color = count >= maxCount ? 'var(--Neutral-200)' : ''; // 최대값이면 회색, 아니면 기본색 복원
+    if (plusBtn) {plusBtn.disabled=count>=maxCount;plusBtn.style.color = count >= maxCount ? 'var(--Neutral-200)' : '';} // 최대값이면 회색, 아니면 기본색 복원
 };
 
 // 6-5. 특정 객실 카드 안의 성인/어린이 -버튼/+버튼 상태를 모두 갱신하는 함수
@@ -279,7 +281,8 @@ roomList?.addEventListener('click', (e) => {
 
     const isChild = countWrap.parentElement.querySelector('strong')?.textContent.trim() === '어린이';
     const MIN_COUNT = isChild ? 0 : 1;
-    const MAX_COUNT = 2;
+    const siblingCount=Array.from(countWrap.closest('.item-list')?.querySelectorAll('.count-wrap span')||[]).reduce((n,x)=>n+(Number(x.textContent)||0),0)-count;
+    const MAX_COUNT=Math.min(isChild?5:4,6-siblingCount);
 
     if (countBtn.textContent.trim() === '+') {
         if (count < MAX_COUNT) count++;
@@ -289,8 +292,7 @@ roomList?.addEventListener('click', (e) => {
 
     countSpan.textContent = count;
 
-    updateMinusButtonColor(countWrap);
-    updatePlusButtonColor(countWrap);
+    updateCounterButtonsInRoom(countWrap.closest('.addRoom'));
     updateTotalGuestCounts();
 });
 
@@ -349,7 +351,8 @@ roomList?.addEventListener('click', (e) => {
   if(Math.round((Date.parse(cout)-Date.parse(cin))/86400000)>30){alert('최대 30박까지 선택할 수 있습니다.');return}
   const guests=Array.from(roomList?.querySelectorAll('.addRoom')||[]).map(room=>{const groups=room.querySelectorAll('.item-list > div');return {adults:Number(groups[0]?.querySelector('.count-wrap span')?.textContent||2),children:Number(groups[1]?.querySelector('.count-wrap span')?.textContent||0)}});
   const property=targetP?.getAttribute('value')||'hotel';
-  const next={...stored,search:{property,checkin:cin,checkout:cout,guests:guests.length?guests:[{adults:2,children:0}],promo:promoInput?.value||''},compare:stored.search?.property===property?stored.compare||[]:[],room:null,plan:null,guest:null};
+  let current=stored;try{current=JSON.parse(sessionStorage.getItem('haevichi-demo-v1')||'{}')}catch{}
+  const next={...current,search:{property,checkin:cin,checkout:cout,guests:guests.length?guests:[{adults:2,children:0}],promo:promoInput?.value||''},compare:current.compare||[],room:null,plan:null,bookingMode:null,guest:null};
   try{sessionStorage.setItem('haevichi-demo-v1',JSON.stringify(next))}catch{}
   const params=new URLSearchParams({property,checkin:cin,checkout:cout,guests:JSON.stringify(next.search.guests),promo:next.search.promo});
   location.href='./reservation.html?'+params;

@@ -292,3 +292,6 @@
     }
 
 }
+/* Keep unimplemented footer destinations informational rather than clickable. */
+.footer-menu .footer-static{font-size:16px;font-weight:500;line-height:20px;white-space:nowrap;color:#fff}
+@media(max-width:767px){.footer-menu .footer-static{font-size:12px;white-space:normal}}

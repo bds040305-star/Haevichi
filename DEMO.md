@@ -21,3 +21,10 @@ HTML, CSS, JS와 이미지·폰트는 별도 파일입니다. Figma 화면 전�
 
 Python Playwright와 Chromium 설치 후:
 `CHROMIUM_PATH=/path/to/chromium python3 -m unittest discover -s tests -v`
+
+## 객실 비교 데이터 및 예약 동선
+- 호텔: 원본 피그마 객실 정보를 메인, 객실 카드, 상세, 비교 화면에 일관되게 적용.
+- 리조트: 2026-12-25 확인한 [공식 객실 안내](https://www.haevichi.com/jeju/ko/resort/rooms/junior-suite)의 10개 개별 객실 공개 정보(침대, 전망, 공급면적, 인원)를 반영. 팜·오션 스위트의 개별 인원 수가 공개 상세에 명시되지 않아 [공식 FAQ](https://www.haevichi.com/hub/ko/customer/faq/1/jeju/total)의 리조트 공통 기준을 사용했습니다. 객실 요금은 기존 체험용 예시이고 실제 판매가가 아닙니다.
+- 객실 비교는 호텔과 리조트 탭을 오가도 최대 3개 선택을 유지합니다.
+- 회원 예약은 체험 로그인 이후 선택 객실과 상품으로 복귀하며, 비회원은 해당 요금으로 예약자 정보를 작성합니다.
+- 트윈 풀 실내 운영 시간 및 이용 대상은 위 공식 FAQ 기준. 실제 예약·결제·이메일 발송은 없음.

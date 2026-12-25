@@ -360,3 +360,24 @@
     cursor: default;
 }
 .hd-bottom-nav a[aria-disabled=true] { color:#9b9b9b;cursor:default;pointer-events:none; }
+
+/* Native reservation method dialog, matching the two full-width blue choices in the design. */
+.hd-booking-mode-dialog{width:min(480px,calc(100% - 24px));max-height:90dvh;overflow:auto}
+.hd-booking-mode-dialog .hd-mode-summary{display:grid;grid-template-columns:minmax(0,1fr) 1.25fr;gap:16px;align-items:start;padding-bottom:20px;border-bottom:1px solid #d4d4d4}
+.hd-mode-summary img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hd-mode-summary h3{font-size:20px;margin:6px 0 8px}
+.hd-mode-summary p{font-size:14px;color:#525252;line-height:1.5;overflow-wrap:anywhere}
+.hd-mode-summary strong{display:block;font-size:16px;margin-top:8px;color:var(--hd-primary)}
+.hd-mode-actions{display:grid;gap:8px;margin-top:20px}
+.hd-mode-actions p{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#525252}
+.hd-mode-actions .hd-btn{width:100%;height:56px;font-size:14px;font-weight:400}
+.hd-mode-actions .hd-btn+p{margin-top:12px}
+.hd-compare-slot p small{display:block;color:#737373;font-size:12px}
+.hd-confirm-wrap .hd-record>div:last-child dd{font-weight:700;color:var(--hd-primary)}
+@media(max-width:767px){
+  .hd-mode-summary h3{font-size:18px}
+  .hd-mode-summary p{font-size:12px}
+  .hd-mode-summary strong{font-size:14px}
+  .hd-booking-mode-dialog .hd-mode-summary{gap:12px}
+  .hd-mode-actions p{font-size:12px}
+}

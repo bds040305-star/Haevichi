@@ -11,7 +11,7 @@
   const datePlus=(v,n)=>{const d=new Date(v+'T12:00:00');d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
   const dateLabel=s=>String(s||'').replaceAll('-','.');
   const nights=(a,b)=>Math.max(1,Math.round((Date.parse(b)-Date.parse(a))/86400000));
-  const initial=()=>({search:{property:'hotel',checkin:datePlus(today(),1),checkout:datePlus(today(),3),guests:[{adults:2,children:0}],promo:''},compare:[],room:null,plan:null,guest:null,booking:null,bookings:[],loggedIn:false});
+  const initial=()=>({search:{property:'hotel',checkin:datePlus(today(),1),checkout:datePlus(today(),3),guests:[{adults:2,children:0}],promo:''},compare:[],room:null,plan:null,bookingMode:null,guest:null,booking:null,bookings:[],loggedIn:false});
   let state=initial();
   try{const raw=JSON.parse(sessionStorage.getItem('haevichi-demo-v1')||'null');if(raw)state={...state,...raw,search:{...state.search,...raw.search}}}catch{}
   if(!Array.isArray(state.bookings))state.bookings=[];if(state.booking&&!state.bookings.some(b=>b.ref===state.booking.ref))state.bookings.push(state.booking);
@@ -24,30 +24,32 @@
     ['deluxe','디럭스','Deluxe','30965388852e536d.png','킹 베드 / 세미더블 2개 택1','오션뷰',2,3,'46.8㎡',296000],
     ['executive','이그제큐티브','Executive','dd612d9dbef41dd6.png','킹 베드 / 세미더블 2개 택1','오션뷰',2,3,'46.8㎡',338000],
     ['ondol','온돌','Ondol','4f4564d3be06b874.png','온돌바닥','빌리지뷰',2,3,'46.8㎡',392200],
-    ['ocean','오션 스위트','Ocean Suite','c988ae30aa3200d2.png','킹 베드','오션뷰',2,3,'93.0㎡',480550],
+    ['ocean','오션 스위트','Ocean Suite','c988ae30aa3200d2.png','킹 베드 1개','오션뷰',2,3,'93.0㎡',480550],
     ['king','킹 스위트','King Suite','b1a5ba07c81a2311.png','킹 베드','선택가능',2,3,'93.0㎡',520000],
     ['family','패밀리 스위트','Family Suite','b15734fcc89b93b8.png','킹 베드 + 더블 베드','선택가능',4,5,'93.0㎡',620550],
     ['ondol-suite','온돌 스위트','Ondol Suite','61c7c70ba9075c8f.png','온돌바닥','빌리지뷰',4,5,'93.0㎡',620550],
-    ['royal','해비치 / 로얄 스위트','Haevichi Royal Suite','0a45cb6fc3d1bc89.png','킹 베드 + 더블 베드 2개','오션뷰',4,5,'188.0㎡',null],
+    ['royal','해비치 / 로얄 스위트','Haevichi Royal Suite','0a45cb6fc3d1bc89.png','킹 베드 1개 + 세미더블 2개','오션뷰',4,5,'188.0㎡',null],
     ['presidential','프레지덴셜 스위트','Presidential Suite','85d361653ee681a4.png','킹 베드 + 더블 베드 2개','선택가능',4,6,'317.0㎡',null],
     ['honors','아니스지 스페이스','Honors Space','0b4f44240b72751a.png','킹 베드 + 더블 베드 2개 + 소파 베드','선택가능',4,6,'317.0㎡',null]
   ].map(([id,name,en,img,bed,view,base,max,area,price])=>({id,name,en,img:assets+img,bed,view,base,max,area,price,property:'hotel'}));
-  // Resort visual assets and names are preserved from the team's existing overview.
+  // Room facts: original design and official resort room pages, brochure and FAQ.
+  // Areas are supply/gross areas where published; uncertain fields use a regular inquiry label.
   const resortData=[
-    ['junior','주니어 스위트','Junior Suite','standard_suite1.png',240000],
-    ['resort-ocean','오션 스위트','Ocean Suite','standard_suite2.png',320000],
-    ['palm','팜 스위트','Palm Suite','standard_suite3.png',340000],
-    ['junior-terrace','주니어 스위트 테라스','Junior Suite Terrace','premium_suite1.png',360000],
-    ['classic','클래식 스위트','Classic Suite','premium_suite2.png',380000],
-    ['grand','그랜드 스위트','Grand Suite','premium_suite3.png',440000],
-    ['stone','시그니처 돌 스위트','Signature Dol Suite','signature_suite1.png',480000],
-    ['wind','시그니처 바람 스위트','Signature Baram Suite','signature_suite2.png',480000],
-    ['sunset','시그니처 노을 스위트','Signature Noeul Suite','signature_suite3.png',480000],
-    ['master','마스터 스위트','Master Suite','special_suiteroom1.png',null]
-  ].map(([id,name,en,img,price])=>({id,name,en,img:'images/resortoverview_section/'+img,bed:'객실별 상이',view:'객실별 상이',base:4,max:5,area:'객실별 상이',price,property:'resort',example:true}));
+    ['junior','주니어 스위트','Junior Suite','standard_suite1.png','킹 베드 2개','오션뷰 / 빌리지뷰',2,4,'106.0㎡ (공급)',240000],
+    ['resort-ocean','오션 스위트','Ocean Suite','standard_suite2.png','킹 베드 3개','오션뷰',4,6,'427.7㎡ (공급)',320000],
+    ['palm','팜 스위트','Palm Suite','standard_suite3.png','킹 베드 3개','오션뷰',4,6,'325.6㎡ (공급)',340000],
+    ['junior-terrace','주니어 스위트 테라스','Junior Suite Terrace','premium_suite1.png','킹 베드 2개','오션뷰 · 테라스',2,4,'106.0㎡ (공급)',360000],
+    ['classic','클래식 스위트','Classic Suite','premium_suite2.png','킹 베드 2개 / 온돌방 2개','오션뷰 / 빌리지뷰',4,6,'106.0㎡ (공급)',380000],
+    ['grand','그랜드 스위트','Grand Suite','premium_suite3.png','킹 베드 1개 + 온돌방','오션뷰 / 빌리지뷰',4,6,'106.0㎡ (공급)',440000],
+    ['stone','시그니처 돌 스위트','Signature Dol Suite','signature_suite1.png','더블 베드 1개','오션뷰',2,4,'106.0㎡ (공급)',480000],
+    ['wind','시그니처 바람 스위트','Signature Baram Suite','signature_suite2.png','더블 베드 2개','빌리지뷰',2,4,'106.0㎡ (공급)',480000],
+    ['sunset','시그니처 노을 스위트','Signature Noeul Suite','signature_suite3.png','더블 베드 1개','오션뷰',2,4,'162.0㎡ (공급)',480000],
+    ['master','마스터 스위트','Master Suite','special_suiteroom1.png','킹 베드 2개','오션뷰 / 빌리지뷰',4,6,'162.0㎡ (공급)',null]
+  ].map(([id,name,en,img,bed,view,base,max,area,price])=>({id,name,en,img:'images/resortoverview_section/'+img,bed,view,base,max,area,price,property:'resort',example:true}));
   const all=[...roomData,...resortData], getRoom=id=>all.find(r=>r.id===id);
+  state.compare=Array.isArray(state.compare)?[...new Set(state.compare)].filter(id=>getRoom(id)).slice(0,3):[];
   const totals=(s=state.search)=>({rooms:s.guests.length,adults:s.guests.reduce((n,g)=>n+Number(g.adults),0),children:s.guests.reduce((n,g)=>n+Number(g.children),0)});
-  const validSearch=s=>s&&propNames[s.property]&&s.checkin>=today()&&s.checkout>s.checkin&&nights(s.checkin,s.checkout)<=30&&Array.isArray(s.guests)&&s.guests.length>=1&&s.guests.length<=4&&s.guests.every(g=>g.adults>=1&&g.adults<=4&&g.children>=0&&g.children<=3&&g.adults+g.children<=4);
+  const validSearch=s=>s&&propNames[s.property]&&s.checkin>=today()&&s.checkout>s.checkin&&nights(s.checkin,s.checkout)<=30&&Array.isArray(s.guests)&&s.guests.length>=1&&s.guests.length<=4&&s.guests.every(g=>g.adults>=1&&g.adults<=4&&g.children>=0&&g.children<=5&&g.adults+g.children<=6);
   if(!validSearch(state.search)){state.search=initial().search;save()}
   if(page==='reservation'&&q.has('checkin')&&q.has('checkout')){
     let guests=state.search.guests;try{if(q.has('guests'))guests=JSON.parse(q.get('guests'))}catch{}
@@ -58,7 +60,8 @@
   if(q.has('room')&&getRoom(q.get('room'))){const r=getRoom(q.get('room'));state.room=r.id;state.search.property=r.property;save()}
   const selected=()=>getRoom(state.room)||roomData[0];
   const byProperty=()=>all.filter(r=>r.property===state.search.property);
-  const fit=r=>state.search.guests.every(g=>g.adults+g.children<=r.max);
+  const adultLimit=r=>r.property==='resort'&&['stone','sunset'].includes(r.id)?2:Math.min(r.max,4);
+  const fit=r=>state.search.guests.every(g=>g.adults+g.children<=r.max&&g.adults<=adultLimit(r));
   const safeURL=(name,query={})=>name+(Object.keys(query).length?'?'+new URLSearchParams(query):'');
   const go=(name,params={})=>{save();location.href=safeURL(name,params)};
   const primary=(label,attrs='')=>'<button class="hd-btn" type="button" '+attrs+'>'+esc(label)+'</button>';
@@ -81,7 +84,8 @@
   };
   const activePlan=()=>planOptions(selected()).find(p=>p.id===state.plan)||planOptions(selected())[0];
   const totalPrice=()=>Math.round(activePlan().price*nights(state.search.checkin,state.search.checkout)*totals().rooms*(state.guest?.discount?0.95:1));
-  const spec=r=>'<dl class="hd-spec"><dt>침대타입</dt><dd>'+esc(r.bed)+'</dd><dt>객실전망</dt><dd>'+esc(r.view)+'</dd><dt>기준인원</dt><dd>'+r.base+'인(최대'+r.max+'인)</dd><dt>객실면적</dt><dd>'+esc(r.area)+'</dd></dl>';
+  const occupancy=r=>r.base+'인 (최대 '+r.max+'인'+(r.property==='resort'&&['stone','sunset'].includes(r.id)?' · 성인 최대 2인':'')+')';
+  const spec=r=>'<dl class="hd-spec"><dt>침대타입</dt><dd>'+esc(r.bed)+'</dd><dt>객실전망</dt><dd>'+esc(r.view)+'</dd><dt>기준인원</dt><dd>'+esc(occupancy(r))+'</dd><dt>객실면적</dt><dd>'+esc(r.area)+'</dd></dl>';
   function roomCard(r){
     const count=state.compare.includes(r.id);
     return '<article class="hd-room-card" data-room="'+r.id+'"><div class="hd-room-row"><div class="hd-room-img"><a class="hd-room-image-link" href="'+safeURL('room-detail.html',{room:r.id})+'"><img src="'+r.img+'" alt="'+esc(r.name)+' 객실" loading="lazy"></a><button type="button" class="hd-compare-toggle" data-action="compare-toggle" data-room-id="'+r.id+'" aria-pressed="'+count+'">⌕ 객실비교</button></div><div class="hd-room-info"><h3><a href="'+safeURL('room-detail.html',{room:r.id})+'">'+esc(r.name)+'</a></h3>'+spec(r)+'<div class="hd-price-row"><div><small>'+(!fit(r)?'인원 조건 확인':'1박기준')+'</small><strong>'+(r.price==null?'전화문의':money(r.price)+'~')+'</strong></div>'+primary(r.price==null?'문의하기':'예약하기','data-action="'+(r.price==null?'contact':'room-rates')+'" data-room-id="'+r.id+'"'+(!fit(r)&&r.price!==null?' disabled':''))+'</div></div></div>'+(openedRoom===r.id?ratePanel(r):'')+'</article>';
@@ -94,8 +98,8 @@
     $('.hd-compare-tray',app)?.remove();
     const rooms=state.compare.map(getRoom).filter(Boolean);
     if(!rooms.length)return;
-    const tray=document.createElement('aside');tray.className='hd-compare-tray';tray.setAttribute('aria-label','호텔 객실 비교');
-    tray.innerHTML='<h3>객실 비교 <span>'+rooms.length+'/3</span></h3>'+(trayCollapsed?'':Array.from({length:3},(_,i)=>rooms[i]?'<div class="hd-compare-slot"><img src="'+rooms[i].img+'" alt=""><p>'+esc(rooms[i].name)+'</p><button type="button" data-action="compare-toggle" data-room-id="'+rooms[i].id+'" aria-label="'+esc(rooms[i].name)+' 비교에서 삭제">×</button></div>':'<div class="hd-compare-slot"><span class="hd-demo-note">비교할 객실 추가</span></div>').join('')+primary('객실비교하기','data-action="compare-open"'+(rooms.length<2?' disabled':'')))+'<button type="button" class="hd-tray-collapse" data-action="tray">'+(trayCollapsed?'펼치기 ↓':'접기 ↑')+'</button>';app.append(tray)
+    const tray=document.createElement('aside');tray.className='hd-compare-tray';tray.setAttribute('aria-label','객실 비교');
+    tray.innerHTML='<h3>객실 비교 <span>'+rooms.length+'/3</span></h3>'+(trayCollapsed?'':Array.from({length:3},(_,i)=>rooms[i]?'<div class="hd-compare-slot"><img src="'+rooms[i].img+'" alt=""><p>'+esc(rooms[i].name)+' <small>'+ (rooms[i].property==='hotel'?'호텔':'리조트')+'</small></p><button type="button" data-action="compare-toggle" data-room-id="'+rooms[i].id+'" aria-label="'+esc(rooms[i].name)+' 비교에서 삭제">×</button></div>':'<div class="hd-compare-slot"><span class="hd-demo-note">비교할 객실 추가</span></div>').join('')+primary('객실비교하기','data-action="compare-open"'+(rooms.length<2?' disabled':'')))+'<button type="button" class="hd-tray-collapse" data-action="tray">'+(trayCollapsed?'펼치기 ↓':'접기 ↑')+'</button>';app.append(tray)
   }
   function renderReservation(){
     const t=totals(),rows=byProperty();
@@ -107,13 +111,14 @@
     const rs=state.compare.map(getRoom).filter(Boolean);
     if(rs.length<2){app.innerHTML=title('Reservation','객실 비교')+'<section class="hd-container"><div class="hd-empty-state">비교할 객실을 두 개 이상 선택해 주세요.<br>'+link('객실 목록','reservation.html')+'</div></section>';return}
     const row=(label,fn)=>'<tr><th scope="row">'+label+'</th>'+rs.map(r=>'<td>'+fn(r)+'</td>').join('')+'</tr>';
-    app.innerHTML=title('Reservation','객실 비교')+'<section class="hd-container"><div class="hd-search-summary"><a href="reservation.html">← 객실 목록</a><span>'+rs.length+'/3 객실</span></div><table class="hd-compare-table"><caption>선택한 객실의 전망, 침대, 인원과 금액을 한눈에 비교하세요.</caption><thead><tr><th scope="col">객실</th>'+rs.map(r=>'<th scope="col"><a href="'+safeURL('room-detail.html',{room:r.id})+'"><img src="'+r.img+'" alt="'+esc(r.name)+'"><strong>'+esc(r.name)+'</strong></a></th>').join('')+'</tr></thead><tbody>'+row('침대타입',r=>esc(r.bed))+row('객실전망',r=>esc(r.view))+row('기준인원',r=>r.base+'인 (최대 '+r.max+'인)')+row('객실면적',r=>esc(r.area))+row('1박 기준',r=>r.price===null?'전화문의':money(r.price))+row('예약',r=>r.price===null?primary('문의하기','data-action="contact"'):link('예약하기',safeURL('reservation.html',{room:r.id,plan:1})))+'</tbody></table><div class="hd-dual-actions">'+link('객실 추가','reservation.html','hd-btn outline')+'</div></section>'+membership()
+    app.innerHTML=title('Reservation','객실 비교')+'<section class="hd-container"><div class="hd-search-summary"><a href="reservation.html">← 객실 목록</a><span>'+rs.length+'/3 객실</span></div><table class="hd-compare-table"><caption>선택한 객실의 전망, 침대, 인원과 금액을 한눈에 비교하세요.</caption><thead><tr><th scope="col">객실</th>'+rs.map(r=>'<th scope="col"><a href="'+safeURL('room-detail.html',{room:r.id})+'"><img src="'+r.img+'" alt="'+esc(r.name)+'"><strong>'+esc(r.name)+'</strong></a></th>').join('')+'</tr></thead><tbody>'+row('숙소',r=>r.property==='hotel'?'호텔':'리조트')+row('침대타입',r=>esc(r.bed))+row('객실전망',r=>esc(r.view))+row('기준인원',r=>occupancy(r))+row('객실면적',r=>esc(r.area))+row('1박 기준',r=>r.price===null?'전화문의':money(r.price))+row('예약',r=>r.price===null?primary('문의하기','data-action="contact"'):link('예약하기',safeURL('reservation.html',{room:r.id,plan:1})))+'</tbody></table><div class="hd-dual-actions">'+link('객실 추가','reservation.html','hd-btn outline')+'</div></section>'+membership()
   }
   function renderRoom(){
     const r=selected(),t=totals();
-    const photos=r.id==='superior'?[r.img,assets+'c988ae30aa3200d2.png',assets+'6bca1f86eecc17db.png',assets+'b515fd29be7c43fa.png',assets+'651d5d58a49b9717.png']:[r.img];
+    const detailPhotos=[assets+'6bca1f86eecc17db.png',assets+'b515fd29be7c43fa.png',assets+'651d5d58a49b9717.png'];
+    const photos=r.id==='ocean'?[r.img,...detailPhotos]:[r.img];
     roomGallery=Math.min(roomGallery,photos.length-1);
-    app.innerHTML='<section class="hd-room-detail-title"><p class="hd-eyebrow">'+(r.property==='hotel'?'HAEVICHI HOTEL · JEJU':'HAEVICHI RESORT · JEJU')+'</p><h2>'+esc(r.en)+'</h2><h3>'+esc(r.name)+'</h3><p>'+(r.id==='superior'?'하늘과 맞닿은 바다 풍경이 눈부시게 펼쳐지는 욕조와 아늑한 침실에서 꿈결같은 휴식을 경험해보세요.':'제주의 편안한 휴식 공간을 사진과 객실 정보로 확인해 보세요.')+'</p></section><div class="hd-container"><section class="hd-gallery" aria-label="객실 사진"><img class="hd-gallery-main" src="'+photos[roomGallery]+'" alt="'+esc(r.name)+' 객실 사진 '+(roomGallery+1)+'">'+(photos.length>1?'<button class="hd-gallery-prev" data-action="gallery" data-value="'+((roomGallery+photos.length-1)%photos.length)+'" aria-label="이전 사진">‹</button><button class="hd-gallery-next" data-action="gallery" data-value="'+((roomGallery+1)%photos.length)+'" aria-label="다음 사진">›</button>':'')+'<div class="hd-gallery-thumbs">'+photos.map((p,i)=>'<button type="button" data-action="gallery" data-value="'+i+'" aria-pressed="'+(i===roomGallery)+'"><img src="'+p+'" alt="객실 사진 '+(i+1)+' 보기"></button>').join('')+'</div></section><dl class="hd-room-summary">'+[['침대 타입',r.bed],['객실전망',r.view],['기준인원',r.base+'인 (최대'+r.max+'인)'],['객실 면적',r.area]].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl><div class="hd-room-detail-layout"><div><section class="hd-info-panel"><h3>이용안내</h3><div class="hd-service-box"><p>윈터가든(실내외 수영장, 피트니스 클럽) 무료 이용</p><p>체크인/체크아웃<br>· 체크인 15시, 체크아웃 12시</p><p>Extra Bed 및 인원 추가<br>· 기준: 성인 '+r.base+'인, 최대 '+r.max+'인<br>· 추가 인원은 객실별 안내를 확인해 주세요.</p><p>룸 서비스　<a href="dining.html" style="text-decoration:underline">메뉴보기</a></p></div></section><section class="hd-info-panel"><h3>어메니티</h3><div class="hd-floor-tabs" aria-label="어메니티 분류">'+['침실/거실','욕실','미니바','시설'].map((n,i)=>'<button data-action="amenity" data-value="'+i+'" aria-pressed="'+(i===0)+'">'+n+'</button>').join('')+'</div><p id="hd-amenities">DVD Player　　TV　　개인금고<br>전화기　　실내용 슬리퍼　　거위털 이불 및 베개</p></section>'+(r.id==='superior'?'<section class="hd-info-panel"><h3>객실평면도</h3><img src="'+assets+'f3e786fffd6e8e2a.webp" alt="수페리어 객실 평면도"><p class="hd-demo-note">※ 객실 구조 및 배치는 객실별로 상이할 수 있습니다.</p></section>':'')+'</div><aside class="hd-book-panel"><h3>KRW <strong>'+(r.price===null?'문의':r.price.toLocaleString('ko-KR'))+'</strong> <small>/ 박</small></h3><div class="hd-record"><div><dt>체크인</dt><dd>'+dateLabel(state.search.checkin)+'</dd></div><div><dt>체크아웃</dt><dd>'+dateLabel(state.search.checkout)+'</dd></div><div><dt>객실/인원</dt><dd>객실 '+t.rooms+' / 성인 '+t.adults+' / 어린이 '+t.children+'</dd></div></div>'+outline('조건 변경','data-action="search"')+(r.price===null?primary('문의하기','data-action="contact"'):primary('이 객실로 예약하기','data-action="room-book" data-room-id="'+r.id+'"'))+'</aside></div><section class="hd-info-panel"><h3>이용규정</h3><div class="hd-notice-box">예약 취소 및 노쇼 규정은 상품별 이용 조건을 확인해 주세요.</div></section><section class="hd-info-panel"><h3>다른 객실 둘러보기</h3><div class="hd-other-rooms">'+all.filter(x=>x.property===r.property&&x.id!==r.id).map(x=>'<a href="'+safeURL('room-detail.html',{room:x.id})+'"><img loading="lazy" src="'+x.img+'" alt="'+esc(x.name)+'"><strong>'+esc(x.name)+'</strong><p>'+esc(x.area)+' · '+esc(x.view)+'</p></a>').join('')+'</div></section></div>'+membership()
+    app.innerHTML='<section class="hd-room-detail-title"><p class="hd-eyebrow">'+(r.property==='hotel'?'HAEVICHI HOTEL · JEJU':'HAEVICHI RESORT · JEJU')+'</p><h2>'+esc(r.en)+'</h2><h3>'+esc(r.name)+'</h3><p>'+(r.id==='ocean'?'하늘과 맞닿은 바다 풍경이 펼쳐지는 욕조와 편안한 침실에서 여유로운 휴식을 누려보세요.':'제주의 편안한 휴식 공간을 사진과 객실 정보로 확인해 보세요.')+'</p></section><div class="hd-container"><section class="hd-gallery" aria-label="객실 사진"><img class="hd-gallery-main" src="'+photos[roomGallery]+'" alt="'+esc(r.name)+' 객실 사진 '+(roomGallery+1)+'">'+(photos.length>1?'<button class="hd-gallery-prev" data-action="gallery" data-value="'+((roomGallery+photos.length-1)%photos.length)+'" aria-label="이전 사진">‹</button><button class="hd-gallery-next" data-action="gallery" data-value="'+((roomGallery+1)%photos.length)+'" aria-label="다음 사진">›</button>':'')+'<div class="hd-gallery-thumbs">'+photos.map((p,i)=>'<button type="button" data-action="gallery" data-value="'+i+'" aria-pressed="'+(i===roomGallery)+'"><img src="'+p+'" alt="객실 사진 '+(i+1)+' 보기"></button>').join('')+'</div></section><dl class="hd-room-summary">'+[['침대 타입',r.bed],['객실전망',r.view],['기준인원',occupancy(r)],['객실 면적',r.area]].map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl><div class="hd-room-detail-layout"><div><section class="hd-info-panel"><h3>이용안내</h3><div class="hd-service-box"><p>윈터가든(실내외 수영장, 피트니스 클럽) 무료 이용</p><p>체크인/체크아웃<br>· 체크인 15시, 체크아웃 12시</p><p>Extra Bed 및 인원 추가<br>· 기준: '+esc(occupancy(r))+'<br>· 추가 인원은 객실별 안내를 확인해 주세요.</p><p>룸 서비스　<a href="dining.html" style="text-decoration:underline">메뉴보기</a></p></div></section><section class="hd-info-panel"><h3>어메니티</h3><div class="hd-floor-tabs" aria-label="어메니티 분류">'+['침실/거실','욕실','미니바','시설'].map((n,i)=>'<button data-action="amenity" data-value="'+i+'" aria-pressed="'+(i===0)+'">'+n+'</button>').join('')+'</div><p id="hd-amenities">DVD Player　　TV　　개인금고<br>전화기　　실내용 슬리퍼　　거위털 이불 및 베개</p></section>'+(r.id==='ocean'?'<section class="hd-info-panel"><h3>객실평면도</h3><img src="'+assets+'f3e786fffd6e8e2a.webp" alt="오션 스위트 객실 평면도"><p class="hd-demo-note">※ 객실 구조 및 배치는 객실별로 상이할 수 있습니다.</p></section>':'')+'</div><aside class="hd-book-panel"><h3>KRW <strong>'+(r.price===null?'문의':r.price.toLocaleString('ko-KR'))+'</strong> <small>/ 박</small></h3><div class="hd-record"><div><dt>체크인</dt><dd>'+dateLabel(state.search.checkin)+'</dd></div><div><dt>체크아웃</dt><dd>'+dateLabel(state.search.checkout)+'</dd></div><div><dt>객실/인원</dt><dd>객실 '+t.rooms+' / 성인 '+t.adults+' / 어린이 '+t.children+'</dd></div></div>'+outline('조건 변경','data-action="search"')+(r.price===null?primary('문의하기','data-action="contact"'):primary('이 객실로 예약하기','data-action="room-book" data-room-id="'+r.id+'"'))+'</aside></div><section class="hd-info-panel"><h3>이용규정</h3><div class="hd-notice-box">예약 취소 및 노쇼 규정은 상품별 이용 조건을 확인해 주세요.</div></section><section class="hd-info-panel"><h3>다른 객실 둘러보기</h3><div class="hd-other-rooms">'+all.filter(x=>x.property===r.property&&x.id!==r.id).map(x=>'<a href="'+safeURL('room-detail.html',{room:x.id})+'"><img loading="lazy" src="'+x.img+'" alt="'+esc(x.name)+'"><strong>'+esc(x.name)+'</strong><p>'+esc(x.area)+' · '+esc(x.view)+'</p></a>').join('')+'</div></section></div>'+membership()
   }
   function field(label,name,placeholder,type='text',value='',required=true){return '<label class="hd-field"><span class="hd-label">'+label+(required?' <span class="hd-required">*</span>':'')+'</span><input name="'+name+'" type="'+type+'" placeholder="'+esc(placeholder)+'" value="'+esc(value)+'" '+(required?'required':'')+' autocomplete="off"></label>'}
   function bookSummary(){
@@ -122,6 +127,8 @@
   }
   function renderGuest(){
     if(!state.room||!state.plan||selected().price===null){go('reservation.html');return}
+    if(state.bookingMode==='member'&&!state.loggedIn){go('login.html',{tab:'member',next:'reservation'});return}
+    if(state.bookingMode!=='member'){state.bookingMode='guest';state.plan=guestPlanId(state.plan);save()}
     const g=state.guest||{},domains=['naver.com','gmail.com','daum.net','hanmail.net','example.com','직접 입력'],terms=['이용 약관 동의','개인정보 수집 및 이용 동의','취소 규정 및 고지 동의','마케팅 정보 활용 및 광고성 정보 수신을 위한 개인정보 이용 동의'],termNotes=['체험 예약 과정에서 실제 숙박 계약이 체결되지 않습니다.','입력 정보는 현재 브라우저에서 처리되며 외부로 전송되지 않습니다.','체험 예약과 취소는 실제 예약에 영향을 주지 않습니다.','마케팅 정보 수신에 실제 동의하거나 광고가 발송되지 않습니다.'];
     app.innerHTML=title('Reservation','객실예약')+'<div class="hd-container"><div class="hd-form-layout"><form id="hd-guest-form"><section class="hd-form-section"><h3>예약자 정보</h3><p class="hd-demo-note">실제 개인정보를 입력하지 마세요. 입력 내용은 외부로 전송되지 않습니다.</p><button type="button" class="hd-btn outline small" data-action="fill-demo">예시 정보 입력</button><div class="hd-form-grid" style="margin-top:20px">'+field('Family Name(성)','family','Hong','text',g.family)+field('First Name(이름)','first','Gildong','text',g.first)+'</div></section><section class="hd-form-section">'+field('휴대폰 번호','phone','숫자만 입력해주세요','tel',g.phone)+'</section><section class="hd-form-section"><label class="hd-label" for="hd-email-user">이메일 <span class="hd-required">*</span></label><div class="hd-field-row"><div class="hd-field"><input name="emailUser" id="hd-email-user" placeholder="이메일 아이디" required value="'+esc(g.emailUser)+'"></div><span>@</span><div class="hd-field"><select name="domain" aria-label="이메일 도메인">'+domains.map(d=>'<option '+(g.domain===d?'selected':'')+'>'+d+'</option>').join('')+'</select></div></div><div class="hd-field" id="hd-custom-domain" '+(g.domain==='직접 입력'?'':'hidden')+'><input name="customDomain" aria-label="직접 입력 도메인" placeholder="example.com" value="'+esc(g.customDomain)+'"></div></section><section class="hd-form-section"><h3>도착 예정시간</h3><p class="hd-form-note">도착예정시간을 선택해주세요.</p><label class="hd-field"><select name="arrival" aria-label="도착 예정시간"><option value="">선택 안함</option>'+Array.from({length:10},(_,i)=>i+14).map(h=>'<option '+(g.arrival===h+':00'?'selected':'')+'>'+h+':00</option>').join('')+'</select></label></section><section class="hd-form-section"><label class="hd-field"><span class="hd-label">요청 사항</span><textarea name="requests" placeholder="객실 투숙 시 원하시는 요청사항을 기재해 주세요.">'+esc(g.requests)+'</textarea></label></section><section class="hd-form-section"><label class="hd-label" for="hd-promo">프로모션코드</label><div class="hd-field-row"><div class="hd-field"><input id="hd-promo" name="promo" placeholder="프로모션코드 입력" value="'+esc(g.promo||state.search.promo)+'"></div><button class="hd-btn outline" type="button" data-action="promo">쿠폰적용</button></div><p id="hd-promo-status" class="hd-form-note">'+(g.discount?'쿠폰 5% 적용':'프로모션 코드: HAEVICHI5')+'</p></section><section class="hd-form-section"><h3>결제방식</h3><div class="hd-radio-row"><label><input type="radio" name="payment" value="선결제" '+(g.payment==='후불결제'?'':'checked')+'>선결제</label><label><input type="radio" name="payment" value="후불결제" '+(g.payment==='후불결제'?'checked':'')+'>후불결제</label></div><div class="hd-notice-box">· 실제 결제는 진행되지 않습니다.</div></section><section class="hd-form-section"><h3>이용조건</h3><div class="hd-consent"><label><input type="checkbox" id="hd-all-terms">전체 동의</label>'+terms.map((t,i)=>'<details><summary><span class="'+(i<3?'hd-required':'')+'">['+(i<3?'필수':'선택')+']</span> '+t+'</summary><p>'+esc(termNotes[i])+'</p></details>').join('')+'</div><div class="hd-consent-list">'+terms.map((t,i)=>'<label><input type="checkbox" name="terms" value="'+i+'" '+(i<3?'required':'')+' '+(g.terms?.includes(String(i))?'checked':'')+'><span class="'+(i<3?'hd-required':'')+'">['+(i<3?'필수':'선택')+']</span> '+t+'</label>').join('')+'</div></section><section class="hd-policy"><strong>[취소규정안내]</strong><p>1. 비수기<br>체크인 4일 전: 위약금 없음 · 3일 전: 30% · 2일 전: 50%<br>2. 성수기 (7/17 – 8/16)<br>체크인 6일 전: 위약금 없음 · 실제 규정은 공고된 약관을 확인해 주세요.</p></section><div class="hd-form-actions"><button type="submit" class="hd-btn">예약 정보 확인</button></div></form>'+bookSummary()+'</div></div>';
     if(innerWidth<=1024){const form=$('#hd-guest-form');const summary=$('.hd-book-summary');form.insertBefore(summary,$('.hd-form-actions',form))}
@@ -138,7 +145,7 @@
     f.addEventListener('submit',e=>{e.preventDefault();const g=collectGuest();if(!/^\d{9,11}$/.test(g.phone.replace(/\D/g,''))){toast('휴대폰 번호를 확인해 주세요.');$('input[name=phone]',f).focus();return}if(g.domain==='직접 입력'&&!/^\S+\.\S+$/.test(g.customDomain||'')){toast('이메일 도메인을 확인해 주세요.');return}state.guest=g;go('reservation-confirm.html')});
   }
   const record=rows=>'<dl class="hd-record">'+rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
-  function pendingRows(){const t=totals();return [['객실',selected().name+' 룸'],['체크인',dateLabel(state.search.checkin)],['체크아웃',dateLabel(state.search.checkout)],['투숙 인원','성인 '+t.adults+'명 · 어린이 '+t.children+'명'+(t.rooms>1?' · 객실 '+t.rooms+'개':'')]]}
+  function pendingRows(){const t=totals(),r=selected(),p=activePlan(),g=state.guest||{};return [['숙소',propNames[r.property]],['객실',r.name+' 룸'],['선택 상품',p.name+' · '+p.tag],['예약 방식',state.bookingMode==='member'?'회원':'비회원'],['체크인',dateLabel(state.search.checkin)],['체크아웃',dateLabel(state.search.checkout)],['투숙 인원','성인 '+t.adults+'명 · 어린이 '+t.children+'명 · 객실 '+t.rooms+'개'],['숙박 기간',nights(state.search.checkin,state.search.checkout)+'박'],['1박 객실 요금',money(p.price)],...(g.discount?[['프로모션','5% 할인']]:[]),['결제 방식',g.payment||'선결제'],['최종 금액',money(totalPrice())+' (세금 포함)']]}
   function bookedRows(b){return [['예약 번호',b.ref],['객실',b.roomName+' 룸'],['체크인',dateLabel(b.checkin)],['체크아웃',dateLabel(b.checkout)],['투숙 인원','성인 '+b.adults+'명 · 어린이 '+b.children+'명'+(b.rooms>1?' · 객실 '+b.rooms+'개':'')]]}
   function renderConfirm(){
     if(!state.guest||!state.plan){go('reservation.html');return}
@@ -146,11 +153,11 @@
   }
   function renderComplete(){
     const b=state.booking;if(!b){go('reservation.html');return}
-    app.innerHTML='<section class="hd-complete-wrap"><div class="hd-complete-check" aria-hidden="true">✓</div><h2>예약이 완료되었습니다</h2><p>실제 예약 및 이메일 발송은 이루어지지 않습니다.</p><div class="hd-ref"><span>예약 번호</span><strong>'+esc(b.ref)+'</strong></div>'+record([['객실',b.roomName+' 룸'],['체크인',dateLabel(b.checkin)+' 15:00~'],['체크아웃',dateLabel(b.checkout)+' ~12:00'],['투숙 인원','성인 '+b.adults+'명 · 어린이 '+b.children+'명 · '+b.nights+'박'],['결제 방식',b.payment],['최종 금액',money(b.total)+' (세금 포함)']])+'<div class="hd-notice-box">· 예약 내역은 현재 브라우저에서 확인할 수 있습니다.</div><div class="hd-dual-actions">'+link('예약조회','login.html?tab=guest')+link('홈화면으로','index.html')+'</div></section>'
+    app.innerHTML='<section class="hd-complete-wrap"><div class="hd-complete-check" aria-hidden="true">✓</div><h2>예약이 완료되었습니다</h2><p>실제 예약 및 이메일 발송은 이루어지지 않습니다.</p><div class="hd-ref"><span>예약 번호</span><strong>'+esc(b.ref)+'</strong></div>'+record([['객실',b.roomName+' 룸'],['체크인',dateLabel(b.checkin)+' 15:00~'],['체크아웃',dateLabel(b.checkout)+' ~12:00'],['투숙 인원','성인 '+b.adults+'명 · 어린이 '+b.children+'명 · '+b.nights+'박'],['예약 방식',b.bookingMode==='member'?'회원':'비회원'],['결제 방식',b.payment],['최종 금액',money(b.total)+' (세금 포함)']])+'<div class="hd-notice-box">· 예약 내역은 현재 브라우저에서 확인할 수 있습니다.</div><div class="hd-dual-actions">'+link('예약조회','login.html?tab=guest')+link('홈화면으로','index.html')+'</div></section>'
   }
   function renderHistory(){
     const b=(q.has('ref')?state.bookings.find(x=>x.ref===q.get('ref')):state.booking);
-    app.innerHTML='<section class="hd-confirm-wrap"><p class="hd-eyebrow">Reservation</p><h2>예약 내역</h2><p>객실 및 투숙 일정을 확인할 수 있습니다.</p>'+(b?record([...bookedRows(b),['예약 상태',b.cancelled?'예약취소':'예약확정']]):'<div class="hd-empty-state">조회할 예약 내역이 없습니다.</div>')+'<div class="hd-dual-actions">'+link('다시 조회　→','login.html?tab=guest','hd-btn outline')+link('홈으로','index.html')+'</div></section>'
+    app.innerHTML='<section class="hd-confirm-wrap"><p class="hd-eyebrow">Reservation</p><h2>예약 내역</h2><p>객실 및 투숙 일정을 확인할 수 있습니다.</p>'+(b?record([...bookedRows(b),['예약 방식',b.bookingMode==='member'?'회원':'비회원'],['결제 방식',b.payment||'선결제'],['최종 금액',money(b.total)+' (세금 포함)'],['예약 상태',b.cancelled?'예약취소':'예약확정']]):'<div class="hd-empty-state">조회할 예약 내역이 없습니다.</div>')+'<div class="hd-dual-actions">'+link('다시 조회　→','login.html?tab=guest','hd-btn outline')+link('홈으로','index.html')+'</div></section>'
   }
   function renderLogin(tab=q.get('tab')||'member'){
     if(!['member','membership','guest'].includes(tab))tab='member';
@@ -159,7 +166,7 @@
     $('#hd-login-form').addEventListener('submit',e=>{
       e.preventDefault();const f=new FormData(e.target);
       if(guest){const match=state.bookings.find(x=>x.ref.toLowerCase()===String(f.get('ref')).trim().toLowerCase()&&x.name.replace(/\s/g,'')===String(f.get('name')).replace(/\s/g,'')&&x.phoneLast===String(f.get('phone')).replace(/\D/g,'').slice(-4));if(!match){toast('입력하신 정보와 일치하는 예약 내역이 없습니다.');return}state.booking=match;go('reservation-history.html',{ref:match.ref})}
-      else{state.loggedIn=true;go('mypage.html')}
+      else finishLogin()
     })
   }
   function renderMy(){
@@ -201,16 +208,28 @@
     const prev=document.activeElement;root.replaceChildren();
     const d=document.createElement('dialog');d.className='hd-dialog';d.setAttribute('aria-label',title);d.innerHTML='<header class="hd-dialog-header"><h2>'+esc(title)+'</h2><button type="button" data-action="dialog-close" aria-label="닫기">×</button></header>'+html;root.append(d);d.showModal();d.addEventListener('close',()=>{d.remove();if(prev?.isConnected)prev.focus()});d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});bind?.(d);return d
   }
+  const guestPlanId=id=>id==='member'?'room-only':id==='member-breakfast'?'breakfast':id;
+  function openBookingMode(){
+    const r=selected(),p=activePlan(),guest=planOptions(r).find(x=>x.id===guestPlanId(p.id))||p;
+    const n=nights(state.search.checkin,state.search.checkout),t=totals();
+    const quote=x=>money(x.price*n*t.rooms);
+    const detail='<div class="hd-mode-summary"><img src="'+r.img+'" alt="'+esc(r.name)+'"><div><p>'+esc(r.property==='hotel'?'해비치 호텔 제주':'해비치 리조트 제주')+'</p><h3>'+esc(r.name)+'</h3><p>'+esc(p.name)+'</p><p>'+dateLabel(state.search.checkin)+' – '+dateLabel(state.search.checkout)+' · '+n+'박</p><p>객실 '+t.rooms+' / 성인 '+t.adults+' / 어린이 '+t.children+'</p><strong>선택 금액 '+quote(p)+'</strong></div></div>';
+    const d=openDialog('예약 방식 선택',detail+'<div class="hd-mode-actions"><p>비회원 예약 예상 금액 <strong>'+quote(guest)+'</strong></p>'+primary('비회원으로 예약하기','data-action="booking-mode" data-value="guest"')+'<p>회원 예약 예상 금액 <strong>'+quote(p)+'</strong></p>'+primary('회원으로 예약하기','data-action="booking-mode" data-value="member"')+'</div>');d.classList.add('hd-booking-mode-dialog');
+  }
+  function finishLogin(){
+    state.loggedIn=true;
+    if(q.get('next')==='reservation'&&state.bookingMode==='member'&&state.room&&state.plan&&fit(selected()))go('reservation-guest.html');else go('mypage.html');
+  }
   function openSearch(){
     const s=structuredClone(state.search);let count=s.guests.length;
-    const d=openDialog('객실 / 인원 및 숙박 일정','<form class="hd-dialog-form" id="hd-search-form"><label class="hd-field"><span>호텔 / 리조트</span><select name="property">'+Object.entries(propNames).map(([k,v])=>'<option value="'+k+'" '+(s.property===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><div class="hd-form-grid"><label class="hd-field">체크인<input name="checkin" type="date" required min="'+today()+'" value="'+s.checkin+'"></label><label class="hd-field">체크아웃<input name="checkout" type="date" required min="'+datePlus(s.checkin,1)+'" value="'+s.checkout+'"></label></div><div class="hd-guest-counters"></div><button type="button" class="hd-btn outline small" id="hd-add-guest">객실추가 ＋</button><p class="hd-demo-note">객실당 최대 4명까지 선택할 수 있습니다. 객실 유형에 따라 최대 인원이 달라집니다.</p><label class="hd-field">프로모션 코드<input name="promo" value="'+esc(s.promo)+'" placeholder="프로모션 코드 입력"></label><button class="hd-btn" type="submit">검색하기</button></form>',d=>{
+    const d=openDialog('객실 / 인원 및 숙박 일정','<form class="hd-dialog-form" id="hd-search-form"><label class="hd-field"><span>호텔 / 리조트</span><select name="property">'+Object.entries(propNames).map(([k,v])=>'<option value="'+k+'" '+(s.property===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><div class="hd-form-grid"><label class="hd-field">체크인<input name="checkin" type="date" required min="'+today()+'" value="'+s.checkin+'"></label><label class="hd-field">체크아웃<input name="checkout" type="date" required min="'+datePlus(s.checkin,1)+'" value="'+s.checkout+'"></label></div><div class="hd-guest-counters"></div><button type="button" class="hd-btn outline small" id="hd-add-guest">객실추가 ＋</button><p class="hd-demo-note">객실당 최대 6명까지 선택할 수 있습니다. 객실 유형별 최대 인원이 적용됩니다.</p><label class="hd-field">프로모션 코드<input name="promo" value="'+esc(s.promo)+'" placeholder="프로모션 코드 입력"></label><button class="hd-btn" type="submit">검색하기</button></form>',d=>{
       const f=$('form',d),wrap=$('.hd-guest-counters',d);
-      function draw(){wrap.innerHTML=s.guests.map((g,i)=>'<div class="hd-guest-counter"><strong>객실 '+(i+1)+(i>0?'<button type="button" class="hd-btn outline small" data-remove="'+i+'" aria-label="객실 '+(i+1)+' 삭제">삭제</button>':'')+'</strong><label>성인<select data-counter="adults" data-index="'+i+'">'+[1,2,3,4].map(n=>'<option '+(g.adults===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>어린이<select data-counter="children" data-index="'+i+'">'+[0,1,2,3].map(n=>'<option '+(g.children===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>').join('');$('#hd-add-guest',d).disabled=s.guests.length>=4}
-      draw();wrap.addEventListener('change',e=>{const x=e.target;if(!x.dataset.counter)return;const g=s.guests[+x.dataset.index],n=+x.value;if(x.dataset.counter==='adults'&&n+g.children>4){g.children=4-n;toast('객실당 최대 4명으로 조정했어요.')}else if(x.dataset.counter==='children'&&n+g.adults>4){toast('객실당 최대 4명까지 선택할 수 있어요.');draw();return}g[x.dataset.counter]=n;draw()});
+      function draw(){wrap.innerHTML=s.guests.map((g,i)=>'<div class="hd-guest-counter"><strong>객실 '+(i+1)+(i>0?'<button type="button" class="hd-btn outline small" data-remove="'+i+'" aria-label="객실 '+(i+1)+' 삭제">삭제</button>':'')+'</strong><label>성인<select data-counter="adults" data-index="'+i+'">'+[1,2,3,4].map(n=>'<option '+(g.adults===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label><label>어린이<select data-counter="children" data-index="'+i+'">'+[0,1,2,3,4,5].map(n=>'<option '+(g.children===n?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>').join('');$('#hd-add-guest',d).disabled=s.guests.length>=4}
+      draw();wrap.addEventListener('change',e=>{const x=e.target;if(!x.dataset.counter)return;const g=s.guests[+x.dataset.index],n=+x.value;if(x.dataset.counter==='adults'&&n+g.children>6){g.children=6-n;toast('객실당 최대 6명으로 조정했어요.')}else if(x.dataset.counter==='children'&&n+g.adults>6){toast('객실당 최대 6명까지 선택할 수 있어요.');draw();return}g[x.dataset.counter]=n;draw()});
       wrap.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(b){s.guests.splice(+b.dataset.remove,1);draw()}});
       $('#hd-add-guest',d).addEventListener('click',()=>{if(s.guests.length<4)s.guests.push({adults:2,children:0});draw()});
       $('input[name=checkin]',f).addEventListener('change',e=>{const out=$('input[name=checkout]',f);out.min=datePlus(e.target.value,1);if(out.value<=e.target.value)out.value=datePlus(e.target.value,1)});
-      f.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));const next={...s,...data};if(!validSearch(next)){toast('체크인·체크아웃과 객실 인원을 확인해 주세요. 최대 30박까지 선택할 수 있습니다.');return}if(state.search.property!==next.property){state.compare=[];state.room=null;state.plan=null}state.search=next;save();d.close();if(page==='reservation'){openedRoom=null;renderReservation()}else go('reservation.html')});
+      f.addEventListener('submit',e=>{e.preventDefault();const data=Object.fromEntries(new FormData(f));const next={...s,...data};if(!validSearch(next)){toast('체크인·체크아웃과 객실 인원을 확인해 주세요. 최대 30박까지 선택할 수 있습니다.');return}if(state.search.property!==next.property){state.room=null;state.plan=null;state.bookingMode=null}state.search=next;save();d.close();if(page==='reservation'){openedRoom=null;renderReservation()}else go('reservation.html')});
     });
     return d;
   }
@@ -219,7 +238,7 @@
     const t=totals(),g=state.guest,r=selected();
     if(!validSearch(state.search)||!fit(r)){toast('현재 객실과 투숙 조건을 다시 확인해 주세요.');return}
     const ref='UR-'+state.search.checkin.slice(0,4)+'-'+String(Date.now()).slice(-6);
-    state.booking={ref,roomId:r.id,roomName:r.name,checkin:state.search.checkin,checkout:state.search.checkout,nights:nights(state.search.checkin,state.search.checkout),...t,payment:g.payment||'선결제',total:totalPrice(),name:g.family+g.first,phoneLast:g.phone.replace(/\D/g,'').slice(-4),cancelled:false};
+    state.booking={ref,roomId:r.id,roomName:r.name,checkin:state.search.checkin,checkout:state.search.checkout,nights:nights(state.search.checkin,state.search.checkout),...t,payment:g.payment||'선결제',bookingMode:state.bookingMode||'guest',planName:activePlan().name,total:totalPrice(),name:g.family+g.first,phoneLast:g.phone.replace(/\D/g,'').slice(-4),cancelled:false};
     // Only the data needed to verify a demo booking is retained; credentials/email/phone are not.
     state.bookings.push(state.booking);state.guest=null;save();go('reservation-complete.html');
   }
@@ -234,21 +253,22 @@
       case 'language':break;
       case 'dialog-close':b.closest('dialog')?.close();break;
       case 'search':openSearch();break;
-      case 'property':if(state.search.property!==v){state.search.property=v;state.compare=[];state.room=null;state.plan=null;openedRoom=null;save();renderReservation()}break;
+      case 'property':if(state.search.property!==v){state.search.property=v;state.room=null;state.plan=null;state.bookingMode=null;openedRoom=null;save();renderReservation()}break;
       case 'mode':packageMode=v==='package';openedRoom=null;renderReservation();break;
       case 'compare-toggle':if(!r)break;{const i=state.compare.indexOf(r.id);if(i>=0)state.compare.splice(i,1);else if(state.compare.length>=3){toast('최대 3개의 객실을 비교할 수 있어요.');break}else state.compare.push(r.id);save();$$('[data-action=compare-toggle][data-room-id="'+r.id+'"]',app).forEach(c=>c.setAttribute('aria-pressed',String(state.compare.includes(r.id))));trayCollapsed=false;renderTray();break}
       case 'tray':trayCollapsed=!trayCollapsed;renderTray();break;
       case 'compare-open':if(state.compare.length>=2)go('room-compare.html');break;
       case 'room-rates':if(r){if(!fit(r)){toast('현재 선택한 인원이 객실의 수용 인원을 초과해요.');break}if(openedRoom===r.id){openedRoom=null;$('.hd-rate-panel',b.closest('article'))?.remove()}else{openedRoom=r.id;$$('.hd-rate-panel',app).forEach(p=>p.remove());b.closest('article').insertAdjacentHTML('beforeend',ratePanel(r));$('.hd-rate-panel',b.closest('article')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'})}}break;
       case 'room-book':if(r){if(!fit(r)){toast('인원 조건을 변경해 주세요.');openSearch();break}state.room=r.id;go('reservation.html',{room:r.id,plan:1})}break;
-      case 'plan':if(r&&fit(r)){state.room=r.id;state.plan=b.dataset.plan;state.guest=null;go('reservation-guest.html')}else toast('투숙 인원 조건을 확인해 주세요.');break;
+      case 'plan':if(r&&fit(r)&&planOptions(r).some(p=>p.id===b.dataset.plan)){state.room=r.id;state.search.property=r.property;state.plan=b.dataset.plan;state.bookingMode=null;state.guest=null;save();openBookingMode()}else toast('투숙 인원 조건을 확인해 주세요.');break;
+      case 'booking-mode':{if(!state.room||!state.plan||!fit(selected()))return;state.bookingMode=v==='member'?'member':'guest';if(state.bookingMode==='guest')state.plan=guestPlanId(state.plan);save();b.closest('dialog')?.close();if(state.bookingMode==='member'&&!state.loggedIn)go('login.html',{tab:'member',next:'reservation'});else go('reservation-guest.html');break}
       case 'gallery':roomGallery=Number(v);renderRoom();break;
       case 'amenity':$$('[data-action=amenity]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));$('#hd-amenities').textContent=['DVD Player　　TV　　개인금고　　전화기　　실내용 슬리퍼　　거위털 이불 및 베개','욕조　　샤워 시설　　헤어드라이어　　타월','미니바　　생수　　객실 내 냉장고','인터넷　　객실 냉난방　　이용 안내'][+v];break;
       case 'fill-demo':{const f=$('#hd-guest-form');$('input[name=family]',f).value='Hong';$('input[name=first]',f).value='Gildong';$('input[name=phone]',f).value='01000000000';$('input[name=emailUser]',f).value='demo';$('select[name=domain]',f).value='example.com';$('#hd-custom-domain').hidden=true;$('input[name=customDomain]',f).required=false;toast('예약자 정보가 입력되었습니다. 이용조건을 확인해 주세요.');break}
       case 'promo':{const g=collectGuest();state.guest=g;const valid=String(g.promo||'').trim().toUpperCase()==='HAEVICHI5';state.guest.discount=valid;save();$('#hd-total').textContent=money(totalPrice());$('#hd-promo-status').textContent=valid?'쿠폰 5% 적용':'사용할 수 없는 프로모션 코드입니다.';break}
       case 'confirm':confirmBooking();break;
-      case 'login-tab':renderLogin(v);history.replaceState(null,'',safeURL('login.html',{tab:v}));break;
-      case 'demo-login':state.loggedIn=true;go('mypage.html');break;
+      case 'login-tab':renderLogin(v);history.replaceState(null,'',safeURL('login.html',{tab:v,...(q.get('next')==='reservation'?{next:'reservation'}:{})}));break;
+      case 'demo-login':finishLogin();break;
       case 'fill-lookup':{const f=$('#hd-login-form'),b=state.booking;if(!b)break;$('input[name=ref]',f).value=b.ref;$('input[name=name]',f).value=b.name;$('input[name=phone]',f).value='0100000'+b.phoneLast;break}
       case 'my-tab':myTab=v;renderMy();break;
       case 'logout':state.loggedIn=false;go('login.html');break;

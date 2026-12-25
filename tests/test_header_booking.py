@@ -117,3 +117,21 @@ class HeaderBookingTests(test_haevichi.DemoTests):
     self.page.locator('.facility-card').filter(has=self.page.locator('img[alt="트윈 풀 (실내)"]')).hover()
     self.click('.facility-card .btn a')
    self.url('facility-ss.html')
+
+ def test_12_home_room_and_facility_claims(self):
+  for width in (1440,390):
+   self.page.set_viewport_size({'width':width,'height':900})
+   self.goto('index.html')
+   room=self.page.locator('.room-type-hotel .room-info-list').first
+   self.assertTrue(room.is_visible())
+   self.assertEqual(room.locator('dd').all_text_contents(),['킹 베드 1개','오션뷰','2인 (최대 3인)','93.0㎡'])
+   self.page.locator('.room-tab-menu li').nth(1).click()
+   self.assertTrue(self.page.locator('.room-type-resort .room-info-list').first.is_visible())
+   self.assertIn('106.0㎡',self.page.locator('.room-type-resort .room-info-list').first.inner_text())
+   self.assertEqual(self.page.locator('.facility-list-wrap a[href="#"]').count(),0)
+   self.click('.facility-wrap .more-btn a');self.url('facility.html')
+   self.goto('facility-ss.html')
+   self.assertNotIn('14:00 ~ 22:00',self.page.locator('main').inner_text())
+   self.assertIn('06:30 ~ 22:00',self.page.locator('main').inner_text())
+   self.assertIn('투숙객 전용',self.page.locator('main').inner_text())
+   self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),width+1)
