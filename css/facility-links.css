@@ -1,0 +1,17 @@
+/* Whole card navigation with one keyboard-accessible, named anchor per tile. */
+.facility-card{position:relative}
+.facility-card .facility-card__overlay{visibility:visible!important;pointer-events:none}
+.facility-card:hover .facility-card__overlay,.facility-card:focus-within .facility-card__overlay{opacity:1!important;visibility:visible}
+.facility-card .facility-card__overlay .btn a{pointer-events:auto;position:static}
+.facility-card .facility-card__overlay .btn a::before{content:"";position:absolute;inset:0;z-index:2}
+.facility-card .facility-card__overlay .btn a:focus-visible::before{outline:3px solid #1a5fa1;outline-offset:-3px}
+.facility-list-wrap>div>ul>li .text-box{visibility:visible!important;pointer-events:none}
+.facility-list-wrap>div>ul>li:hover .text-box,.facility-list-wrap>div>ul>li:focus-within .text-box{opacity:1;visibility:visible}
+.facility-list-wrap>div>ul>li .text-box .btn a{pointer-events:auto}
+@media(hover:hover) and (min-width:768px){
+.facility-list-wrap>div>ul>li .text-box .btn a::before{content:"";position:absolute;inset:0;z-index:2}
+.facility-list-wrap>div>ul>li .text-box .btn a:focus-visible::before{outline:3px solid #1a5fa1;outline-offset:-3px}
+}
+@media(max-width:767px){
+.facility-list-wrap>div>ul>li .text-box .btn a{min-height:44px}
+}

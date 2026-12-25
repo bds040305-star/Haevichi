@@ -83,16 +83,17 @@ class HeaderBookingTests(test_haevichi.DemoTests):
   self.click('[data-offer-filter=all]');self.assertEqual(self.page.locator('.offers-card:visible').count(),8)
   self.goto('dining.html');self.click('[data-dining-filter=bakery-bar]');self.assertTrue(self.page.locator('#bakery-bar').is_visible());self.assertFalse(self.page.locator('#restaurant .dining-list').is_visible())
 
-  self.goto('facility.html');self.click('.mobile-pool-link');self.url('facility-ss.html')
+  self.goto('facility.html');self.click('.facility-card .btn a[href="./facility-ss.html"]');self.url('facility-ss.html')
  def test_11_facility_available_routes_only(self):
-  # Keep the real indoor detail and section navigation; unavailable details are plain text.
+  # All thirteen facility cards now have genuine detail destinations.
   from pathlib import Path
   import re
   for path in Path(test_haevichi.ROOT).glob('*.html'):
    menu=re.search(r'<div class="mega-menu facility-mega-menu".*?</div>',path.read_text(),re.S)
    if not menu:continue
    markup=menu.group()
-   self.assertEqual(markup.count('class="mega-submenu-label"'),12,path.name)
+   self.assertEqual(markup.count('href="./facility-detail.html?facility='),12,path.name)
+   self.assertNotIn('class="mega-submenu-label"',markup,path.name)
    self.assertNotIn('href="#"',markup,path.name)
    self.assertEqual(markup.count('href="./facility-ss.html"'),1,path.name)
    self.assertEqual(markup.count('href="./facility.html#'),4,path.name)
@@ -103,19 +104,18 @@ class HeaderBookingTests(test_haevichi.DemoTests):
    else:self.page.locator('.desktop-main-menu-link',has_text='부대시설').hover()
    menu=self.page.locator('#facility-submenu')
    self.assertTrue(menu.is_visible())
-   outdoor=menu.locator('.mega-submenu-label',has_text='트윈 풀 (야외)')
-   self.assertTrue(outdoor.is_visible())
-   self.assertEqual(outdoor.evaluate('(e)=>e.tagName'),'SPAN')
-   old=self.page.url;outdoor.click();self.assertEqual(self.page.url,old)
-   menu.get_by_role('link',name='트윈 풀 (실내)',exact=True).click();self.url('facility-ss.html')
+   outdoor=menu.get_by_role('link',name='트윈 풀 (야외)',exact=True)
+   self.assertTrue(outdoor.is_visible());outdoor.click();self.url('facility-detail.html')
+   self.assertIn('facility=outdoor-pool',self.page.url)
+   self.assertIn('트윈 풀',self.page.locator('#facility-subtitle').inner_text())
    self.goto('facility.html')
    self.assertEqual(self.page.locator('.facility-card').count(),13)
-   self.assertEqual(self.page.locator('.facility-card .btn a').count(),1)
+   self.assertEqual(self.page.locator('.facility-card .btn a').count(),13)
    self.assertEqual(self.page.locator('.facility-card a[href="#"]').count(),0)
-   if width==390:self.click('.mobile-pool-link')
+   if width==390:self.click('.facility-card .btn a[href="./facility-ss.html"]')
    else:
     self.page.locator('.facility-card').filter(has=self.page.locator('img[alt="트윈 풀 (실내)"]')).hover()
-    self.click('.facility-card .btn a')
+    self.click('.facility-card .btn a[href="./facility-ss.html"]')
    self.url('facility-ss.html')
 
  def test_12_home_room_and_facility_claims(self):
@@ -135,3 +135,62 @@ class HeaderBookingTests(test_haevichi.DemoTests):
    self.assertIn('06:30 ~ 22:00',self.page.locator('main').inner_text())
    self.assertIn('투숙객 전용',self.page.locator('main').inner_text())
    self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),width+1)
+
+ def test_13_gallery_membership_inquiry_footer(self):
+  for width in (390,1440):
+   self.page.set_viewport_size({'width':width,'height':900})
+   self.goto('reservation.html?property=hotel')
+   cards=self.page.locator('.hd-membership-card')
+   self.assertEqual(cards.count(),2)
+   a,b=[card.bounding_box() for card in cards.all()]
+   self.assertAlmostEqual(a['width'],b['width'],delta=1)
+   self.assertAlmostEqual(a['height'],b['height'],delta=1)
+   self.assertAlmostEqual(a['width']/a['height'],296/188,delta=.02)
+   self.page.locator('.hd-membership-images img').evaluate_all('(imgs)=>Promise.all(imgs.map(img=>img.decode()))')
+   self.goto('room-detail.html?room=grand')
+   self.assertGreaterEqual(self.page.locator('.hd-gallery-main').evaluate('(e)=>e.naturalWidth'),1920)
+   self.assertEqual(self.page.locator('.hd-gallery img').count(),1)
+   self.assertEqual(self.page.locator('.hd-gallery-thumbs').count(),0)
+   self.goto('room-detail.html?room=ocean')
+   self.assertEqual(self.page.locator('.hd-gallery-thumbs button').count(),4)
+   first=self.page.locator('.hd-gallery-thumbs button').first
+   self.assertLess(first.bounding_box()['width'],180)
+   self.assertEqual(first.evaluate('(e)=>getComputedStyle(e).borderTopWidth'),'0px')
+   self.goto('room-detail.html?room=master')
+   self.assertIn('객실 요금 문의',self.page.locator('.hd-book-panel h3').inner_text())
+   self.assertNotIn('KRW',self.page.locator('.hd-book-panel h3').inner_text())
+   self.click('.hd-book-panel button[data-action=contact]')
+   modal=self.page.get_by_role('dialog',name='문의 안내')
+   self.assertIn('064-780-8000',modal.inner_text())
+   mb=modal.bounding_box();cb=modal.get_by_role('button',name='확인',exact=True).bounding_box()
+   self.assertAlmostEqual(mb['x']+mb['width']/2,cb['x']+cb['width']/2,delta=2)
+   self.click('.hd-contact-body button')
+   self.goto('index.html')
+   footer=self.page.locator('.footer-menu a')
+   self.assertEqual(footer.count(),6)
+   self.assertTrue(all('haevichi.com' in a.get_attribute('href') for a in footer.all()))
+   footer.last.click()
+   policy=self.page.get_by_role('dialog',name='이메일무단수집금지')
+   self.assertTrue(policy.is_visible())
+   policy.get_by_role('button',name='확인').click()
+
+ def test_14_new_facility_detail_routes(self):
+  slugs=['outdoor-pool','third-pool','spa-ara','sauna','fitness-center','tennis-court','convenience-store','business-center','marie','nolmung','entertainment-zone','gallery']
+  for width in (390,1440):
+   self.page.set_viewport_size({'width':width,'height':900})
+   self.goto('index.html')
+   self.assertEqual(self.page.locator('.facility-list-wrap .text-box .btn a').count(),10)
+   self.goto('facility.html')
+   self.assertEqual(self.page.locator('.facility-card .btn a').count(),13)
+   for slug in slugs:
+    self.goto('facility-detail.html?facility='+slug)
+    self.assertTrue(self.page.locator('#facility-title').inner_text().strip())
+    photo=self.page.locator('#facility-photo')
+    self.assertGreater(photo.evaluate('(e)=>e.naturalWidth'),0)
+    self.assertTrue(self.page.locator('#facility-guide').inner_text().strip())
+    self.assertLessEqual(self.page.evaluate('document.documentElement.scrollWidth'),width+1)
+    self.assertNotIn('Figma 시안',self.page.locator('main').inner_text())
+    gallery=self.page.locator('#facility-gallery')
+    btn=gallery.locator('.is-next')
+    if btn.is_visible():
+     old=photo.get_attribute('src');btn.click();self.assertNotEqual(photo.get_attribute('src'),old)

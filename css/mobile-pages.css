@@ -139,3 +139,11 @@
  .hae-mobile-membership .membership-list .img-box{position:relative;overflow:hidden;height:auto;aspect-ratio:342/176}
  .hae-mobile-membership .membership-list .img-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 }
+
+/* Shared membership cards use the exact same Figma crop on legacy mobile screens. */
+@media(max-width:767px){
+ .mobile-membership-cards>a{position:relative;display:block;aspect-ratio:296/188;overflow:hidden;border-radius:8px;background:#64656a;box-shadow:0 2px 10px #0003}
+ .mobile-membership-cards>a img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;aspect-ratio:auto}
+ .mobile-membership-cards>a:last-child{background:#231815}
+ .mobile-membership-cards>a:last-child img{position:absolute;left:-12.3%;top:-6.69%;width:123.51%;height:150.11%;object-fit:fill}
+}

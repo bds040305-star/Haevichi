@@ -469,3 +469,16 @@
         grid-template-columns: 1fr;
     }
 }
+/* Matching circular gallery navigation, without the original bare blue chevrons. */
+.detail-slider-wrap .swiper-button-prev,.detail-slider-wrap .swiper-button-next{width:56px;height:56px;border-radius:50%;background:rgba(245,242,238,.38);color:white;backdrop-filter:blur(2px);top:50%;transform:translateY(-50%);margin-top:0}
+.detail-slider-wrap .swiper-button-prev{left:20px}.detail-slider-wrap .swiper-button-next{right:20px}
+.detail-slider-wrap .swiper-button-prev:after,.detail-slider-wrap .swiper-button-next:after{font-size:0;content:"";width:24px;height:24px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.detail-slider-wrap .swiper-button-prev:after{background-image:url("../images/icon/chev_left_wh.svg")}
+.detail-slider-wrap .swiper-button-next:after{background-image:url("../images/icon/chev_right_wh.svg")}
+.detail-slider-wrap .swiper-button-prev:hover,.detail-slider-wrap .swiper-button-next:hover{background:rgba(245,242,238,.56)}
+@media(max-width:767px){.detail-slider-wrap .swiper-button-prev,.detail-slider-wrap .swiper-button-next{width:44px;height:44px}.detail-slider-wrap .swiper-button-prev{left:10px}.detail-slider-wrap .swiper-button-next{right:10px}.detail-slider-wrap .swiper-button-prev:after,.detail-slider-wrap .swiper-button-next:after{width:20px;height:20px}}
+.detail-slider-wrap .swiper-button-prev svg,.detail-slider-wrap .swiper-button-next svg{display:none}
+.detail-slider-wrap .swiper-button-prev:after,.detail-slider-wrap .swiper-button-next:after{width:14px;height:14px;background:none;border-top:3px solid white;border-right:3px solid white;box-sizing:border-box}
+.detail-slider-wrap .swiper-button-next:after{transform:rotate(45deg);margin-left:-4px}
+.detail-slider-wrap .swiper-button-prev:after{transform:rotate(-135deg);margin-left:4px}
+@media(max-width:767px){.detail-slider-wrap .swiper-button-prev:after,.detail-slider-wrap .swiper-button-next:after{width:11px;height:11px;border-width:2.5px}}
