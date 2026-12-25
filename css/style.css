@@ -221,7 +221,8 @@ body {
     gap: 19px;
 }
 
-.mega-submenu a {
+.mega-submenu a,
+.mega-submenu-label {
     font-size: 14px;
     font-weight: 400;
     line-height: 16.5px;
@@ -2300,7 +2301,8 @@ footer {
         padding-left: 20px;
     }
 
-    .mega-submenu a {
+    .mega-submenu a,
+    .mega-submenu-label {
         font-size: 14px;
         line-height: 22px;
         white-space: normal;

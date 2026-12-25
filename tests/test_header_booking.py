@@ -84,3 +84,36 @@ class HeaderBookingTests(test_haevichi.DemoTests):
   self.goto('dining.html');self.click('[data-dining-filter=bakery-bar]');self.assertTrue(self.page.locator('#bakery-bar').is_visible());self.assertFalse(self.page.locator('#restaurant .dining-list').is_visible())
 
   self.goto('facility.html');self.click('.mobile-pool-link');self.url('facility-ss.html')
+ def test_11_facility_available_routes_only(self):
+  # Keep the real indoor detail and section navigation; unavailable details are plain text.
+  from pathlib import Path
+  import re
+  for path in Path(test_haevichi.ROOT).glob('*.html'):
+   menu=re.search(r'<div class="mega-menu facility-mega-menu".*?</div>',path.read_text(),re.S)
+   if not menu:continue
+   markup=menu.group()
+   self.assertEqual(markup.count('class="mega-submenu-label"'),12,path.name)
+   self.assertNotIn('href="#"',markup,path.name)
+   self.assertEqual(markup.count('href="./facility-ss.html"'),1,path.name)
+   self.assertEqual(markup.count('href="./facility.html#'),4,path.name)
+  for width in (1440,390):
+   self.page.set_viewport_size({'width':width,'height':900});self.goto('index.html')
+   if width==390:
+    self.click('.mobile-menu-button');self.click('[aria-controls=facility-submenu]')
+   else:self.page.locator('.desktop-main-menu-link',has_text='부대시설').hover()
+   menu=self.page.locator('#facility-submenu')
+   self.assertTrue(menu.is_visible())
+   outdoor=menu.locator('.mega-submenu-label',has_text='트윈 풀 (야외)')
+   self.assertTrue(outdoor.is_visible())
+   self.assertEqual(outdoor.evaluate('(e)=>e.tagName'),'SPAN')
+   old=self.page.url;outdoor.click();self.assertEqual(self.page.url,old)
+   menu.get_by_role('link',name='트윈 풀 (실내)',exact=True).click();self.url('facility-ss.html')
+   self.goto('facility.html')
+   self.assertEqual(self.page.locator('.facility-card').count(),13)
+   self.assertEqual(self.page.locator('.facility-card .btn a').count(),1)
+   self.assertEqual(self.page.locator('.facility-card a[href="#"]').count(),0)
+   if width==390:self.click('.mobile-pool-link')
+   else:
+    self.page.locator('.facility-card').filter(has=self.page.locator('img[alt="트윈 풀 (실내)"]')).hover()
+    self.click('.facility-card .btn a')
+   self.url('facility-ss.html')
