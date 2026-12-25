@@ -314,3 +314,41 @@
     padding-right: 40px;
 }
 .hd-dialog-form .hd-field select {padding-right:40px;}
+
+/* Reservation dialog: room names, delete action and guest fields share one rhythm. */
+#hd-search-form .hd-guest-counters { gap: 16px; }
+#hd-search-form .hd-guest-counter {
+    grid-template-columns: minmax(140px, 1fr) repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 16px;
+}
+#hd-search-form .hd-guest-counter > strong {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+#hd-search-form .hd-guest-counter [data-remove] {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 4px 12px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+}
+#hd-search-form .hd-guest-counter select { min-height: 44px; min-width: 0; background-color: #fff; border-color: #d4d4d4; border-radius: 4px; padding-left: 12px; }
+#hd-search-form #hd-add-guest { min-height: 44px; }
+@media(max-width:600px) {
+    #hd-search-form .hd-guest-counter {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 12px;
+    }
+    #hd-search-form .hd-guest-counter > strong {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        min-height: 36px;
+    }
+    #hd-search-form .hd-guest-counter [data-remove] { min-height: 44px; padding-inline: 16px; }
+}
