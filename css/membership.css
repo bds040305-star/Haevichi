@@ -1,0 +1,280 @@
+.sub-visual {
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    /* justify-content: center;  ← 제거 */
+}
+
+.sub-visual .inner {
+    width: 100%;
+    text-align: center;   /* 박스가 아니라 '글자'만 가운데 정렬 */
+}
+.sub-visual img {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    z-index: -2;
+}
+
+.sub-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    z-index: -1;
+}
+
+.sub-visual h1 {
+    position: absolute;
+    top: calc(50% + 15px);
+    left:50%;
+    transform: translate(-50%,-50%);
+    font-family: "Minion Pro", serif;
+    font-size: 56px;
+    font-weight: 800;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+}
+
+.sub-visual .inner h2 {
+    color: #fff;
+    font-size: 42px;
+    letter-spacing: 4px;
+    font-family: "MinionPro", serif;
+}
+
+.sub-visual .text-box {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+body {
+    font-family: "Pretendard", sans-serif;
+    font-size: 16px;
+    color: #171717;
+}
+
+.inner {
+    max-width: var(--inner-width);
+    margin: 0 auto;
+    padding: 0 2em;   /* → padding: 0 1em; 으로 수정 */
+}
+
+.membership-detail-wrap{
+    padding-top: 200px;
+    padding-bottom:200px;
+}
+
+.membership-detail-wrap .title-box{
+    display:block;
+    margin-bottom:40px;
+}
+
+
+.membership-detail-wrap .title-box p{
+    font-size: 18px;
+    color:var(--Neutral-700);
+    line-height: 1.6;
+}
+
+.title-box .section-title {
+    font-family: "Minion Pro";
+    font-size: 3.38em;
+    font-weight: 600;
+    text-transform: uppercase;
+    /* margin: 0;
+    line-height: 1; */
+}
+
+.membership-detail-wrap .section-title{
+    font-size: 48px;
+    text-transform: capitalize;
+
+}
+
+.membership-list{
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.membership-list li{
+    display: flex;
+    align-items: center;
+    gap: 56px;
+}
+
+.membership-list .img-box{
+    flex:0 0 480px;
+}
+
+.membership-list .img-box img{
+    width:100%;
+    display: block;
+}
+
+.membership-list .text-box{
+    flex:1;
+}
+
+.membership-list .brand{
+    font-size:0.88em;
+    letter-spacing: 0.05em;
+    color : var(--Neutral-500);
+    margin-bottom:8px;
+}
+
+.membership-list .h3{
+    font-size:1.5em;
+    font-weight: 600;
+    color : var(--Neutral-900);
+    margin-bottom: 16px;
+}
+
+.membership-list .detail{
+    color : var(--Neutral-700);
+    line-height: 1.6;
+}
+
+.price-wrap{
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top:32px;
+    padding-top:24px;
+    border-top:1px solid var(--Neutral-200);
+}
+
+.price-wrap .price strong{
+    font-size : 1.33em;
+    font-weight: 600;
+    margin-left : 4px;
+}
+
+.btn>a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--Primary-color);
+    color: var(--Primary-color);
+    padding: 8px 20px;
+    transition: 0.3s;
+}
+
+.btn-blue>a {
+    color: var(--Neutral-900);
+    border-color: var(--Primary-color);
+}
+
+@media (max-width:1279px){
+    body{
+        font-size:14px;
+    }
+    .inner{
+        padding: 1.5em;
+    }
+    .sub-visual{
+        height: 500px;
+    }
+    .sub-visual h1{
+        font-size: 49px;
+    }
+
+    .membership-detail-wrap{
+        padding-top: 50px;
+    }
+    .membership-detail-wrap .section-title{
+        font-size: 40px;
+    }
+
+    .membership-list > li{
+        gap:40px;
+    }
+
+    .membership-list .img-box{
+        flex:0 0 360px;
+    }
+
+}
+
+@media(max-width:1023px){
+    body{
+        font-size:14px;
+    }
+    .membership-detail-wrap{
+        padding-top: 50px;
+    }
+
+    .membership-list li{
+    container-type: inline-size;   
+    }
+
+    .membership-list>li{
+        flex-direction: column;
+        align-items: stretch;
+        gap:16px;
+    }
+    .membership-list .img-box{
+        width: 100%;
+        flex: 0 0 auto;
+    }
+    .membership-list .h3{
+        font-size:1.1em;
+        margin-bottom: 8px;
+    }
+    .membership-list .detail{
+        font-size: 0.85em;
+    }
+    .price-wrap{
+        margin-top: clamp(12px, 3cqw, 32px);
+        padding-top: clamp(12px,2.5cqw, 24px);
+    }
+    .price-wrap .price strong{
+        font-size: 1.1em;
+    }
+
+}
+
+@media(max-width:767px){
+    body{
+        font-size:12px;
+    }
+    .membership-detail-wrap{
+        padding-top: 50px;
+    }
+    .sub-visual{
+        height: 200px;
+    }
+    .sub-visual h1{
+        font-size: 32px;
+    }
+    .membership-detail-wrap .section-title{
+        font-size: 28px;
+    }
+    .membership-detail-wrap .title-box p{
+        font-size: 13px;
+        line-height: 1.6;
+    }
+    .sub-visual h1{ 
+    font-size: 32px; 
+    top: calc(50% + 25px);
+}
+}

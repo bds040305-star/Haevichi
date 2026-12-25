@@ -1,0 +1,471 @@
+/* ============================================
+   facility-ss.css
+   common.css 에 이미 정의된 :root 변수(--Primary-color 등)를
+   그대로 사용합니다. 만약 이 페이지를 단독으로 테스트한다면
+   common.css 의 :root 블록을 함께 불러와주세요.
+============================================ */
+/* .inner — 공통 레이아웃 컨테이너 (style.css와 동일한 값) */
+.inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 1em;
+}
+
+.detail-inner {
+    padding-top: 80px;
+    padding-bottom: 120px;
+}
+
+/* 1. 히어로 */
+.detail-hero-wrap .img-box {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+}
+
+.detail-hero-wrap .img-box>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 2. 타이틀 & 설명 */
+.detail-title-wrap {
+    margin-bottom: 48px;
+}
+
+.detail-title-wrap .detail-title {
+    font-family: "Minion Pro";
+    font-size: 2.5em;
+    font-weight: 400;
+}
+
+.detail-title-wrap .detail-subtitle {
+    color: #737373;
+    font-size: 0.94em;
+    margin-top: 8px;
+}
+
+.detail-title-wrap .detail-desc {
+    margin-top: 24px;
+    color: #404040;
+    line-height: 1.6;
+    max-width: 720px;
+}
+  
+
+/* 3. 이용 정보 아이콘 리스트 (슬라이드 아래) */
+.detail-meta-list {
+    display: flex;
+    justify-content: space-between; /* 또는 space-around */
+    padding: 32px 0;
+    margin-top: 32px;
+    margin-bottom: 64px;
+    border-top: 1px solid #E5E5E5;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.detail-meta-list>li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.detail-meta-list>li img {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+}
+
+.detail-meta-list>li strong {
+    display: block;
+    font-size: 1em;
+    font-weight: 500;
+    color: #171717;
+}
+
+.detail-meta-list>li span {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.82em;
+    color: #737373;
+}
+
+/* 4. 슬라이드 이미지 4장 — 한 번에 1장씩만 보이도록 (우선순위를 높여 다른 규칙과 충돌 방지) */
+.detail-slider-wrap {
+    position: relative !important;
+    margin-bottom: 80px !important;
+}
+
+.detail-slider-wrap .detail-slider.swiper {
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+.detail-slider-wrap .swiper-wrapper {
+    display: flex !important;
+}
+
+.detail-slider-wrap ul.swiper-wrapper li.swiper-slide.swiper-slide {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+}
+
+.detail-slider-wrap .swiper-slide img {
+    width: 100% !important;
+    height: 420px !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+.detail-slider-wrap .swiper-button-prev,
+.detail-slider-wrap .swiper-button-next {
+    color: var(--Primary-color, #1A5FA1);
+}
+
+/* 5. 호버 줌인 이미지 3장 — 왼쪽 큰 사진 1장 + 오른쪽 2장(세로로 쌓임), 전체 높이 정확히 일치 */
+.detail-zoom-list {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1.5em;
+    aspect-ratio: 1434 / 767;
+    margin-bottom: 100px;
+}
+
+/* 첫 번째(왼쪽 큰 사진)는 2행을 세로로 차지, 높이는 컨테이너 전체를 그대로 채움 */
+.detail-zoom-list>li:first-child {
+    grid-row: span 2 !important;
+    height: 100%;
+}
+
+.detail-zoom-list>li:first-child .img-box {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.detail-zoom-list>li:not(:first-child) {
+    height: 100%;
+    min-height: 0;
+}
+
+.detail-zoom-list>li:not(:first-child) .img-box {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.detail-zoom-list>li .img-box>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.detail-zoom-list>li:hover .img-box>img,
+.detail-zoom-list>li:focus-within .img-box>img {
+    transform: scale(1.08);
+}
+
+/* 6. 이용안내 */
+.detail-guide-wrap {
+    margin-bottom: 80px;
+}
+
+.detail-section-title {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 32px;
+}
+
+.detail-guide-list {
+    display: flex;
+    gap: 100px;
+}
+
+.detail-guide-left,
+.detail-guide-right {
+    flex: 1;
+}
+
+.detail-guide-left dl {
+    display: flex;
+    gap: 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--Neutral-200);
+}
+
+.detail-guide-left dl:first-child {
+    border-top: 1px solid #E5E5E5;
+}
+
+.detail-guide-left dt {
+    width: 80px;
+    flex-shrink: 0;
+    color: #525252;
+    font-size: 0.88em;
+}
+
+.detail-guide-left dd {
+    color: #222;
+    font-size: 0.94em;
+}
+
+.detail-notice-list {
+    margin-top: 24px;
+}
+
+.detail-notice-list>li {
+    position: relative;
+    padding-left: 14px;
+    color: #525252;
+    font-size: 0.82em;
+    line-height: 1.7;
+}
+
+.detail-notice-list>li::before {
+    content: "※";
+    position: absolute;
+    left: 0;
+}
+
+.detail-guide-right h4 {
+    font-size: 1.13em;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.detail-guide-right ul>li {
+    position: relative;
+    padding-left: 14px;
+    color: #525252;
+    font-size: 0.88em;
+    line-height: 1.8;
+}
+
+.detail-guide-right ul>li::before {
+    content: "-";
+    position: absolute;
+    left: 0;
+}
+
+/* 6-1. 메뉴 & 음료 */
+.detail-menu-wrap {
+    display: flex;
+    gap: 100px;
+    padding: 40px 0;
+    margin-bottom: 80px;
+    border-top: 1px solid #E5E5E5;
+}
+
+.detail-menu-col {
+    flex: 1;
+}
+
+.detail-menu-col-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.detail-menu-col-head h4 {
+    font-size: 1.25em;
+    font-weight: 700;
+    color: #171717;
+}
+
+.detail-menu-col-head span {
+    font-size: 0.82em;
+    color: #737373;
+}
+
+.detail-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 24px;
+}
+
+.detail-menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid #E5E5E5;
+}
+
+.detail-menu-item-name strong {
+    display: block;
+    font-size: 0.94em;
+    color: #171717;
+}
+
+.detail-menu-item-name span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.78em;
+    color: #737373;
+}
+
+.detail-menu-item-name em {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.76em;
+    font-style: normal;
+    color: #A3A3A3;
+}
+
+.detail-menu-item-price {
+    flex-shrink: 0;
+    font-size: 0.94em;
+    color: #222;
+    white-space: nowrap;
+}
+
+/* 7. 이용규정 */
+.detail-rule-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 1.5em;
+    background: #EDF3F9;
+    padding: 40px;
+    width: 100%;
+    max-width: 1439px;
+    margin: 0 auto 64px;
+}
+
+.detail-rule-item {
+    flex: 1;
+}
+
+.detail-rule-item h4 {
+    font-size: 1.13em;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.detail-rule-item ul>li {
+    position: relative;
+    padding-left: 14px;
+    color: #525252;
+    font-size: 0.82em;
+    line-height: 1.7;
+}
+
+.detail-rule-item ul>li::before {
+    content: "·";
+    position: absolute;
+    left: 0;
+}
+
+/* 8. 문의하기 버튼 */
+
+.detail-btn-wrap {
+    display: flex;
+    justify-content: center;
+    background: #1A5FA1;
+    width: 200px;
+    height: 50px;
+    align-items: center;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    margin: 0 auto;
+    transition: background-color 0.15s ease;
+    cursor: pointer;
+}
+
+.detail-btn-wrap:hover {
+    background: #154C82; /* 기본색보다 살짝 진하게 */
+}
+
+.detail-btn-wrap:active {
+    background: #123F6B; /* 클릭 순간 더 진하게 */
+}
+
+
+/* ============================================
+   반응형
+============================================ */
+@media screen and (max-width:1279px) {
+    .detail-hero-wrap .img-box {
+        height: 280px;
+    }
+
+    .detail-slider-wrap .swiper-slide img {
+        height: 320px;
+    }
+
+    .detail-guide-list {
+        gap: 40px;
+    }
+
+    .detail-rule-wrap {
+        flex-direction: column;
+        gap: 32px;
+    }
+}
+
+@media screen and (max-width:767px) {
+    .detail-inner {
+        padding-top: 40px;
+        padding-bottom: 80px;
+    }
+
+    .detail-title-wrap .detail-title {
+        font-size: 1.8em;
+    }
+
+    .detail-meta-list {
+        flex-direction: column;
+        gap: 1.2em;
+        margin-bottom: 40px;
+    }
+
+    .detail-slider-wrap .swiper-slide img {
+        height: 220px;
+    }
+
+    .detail-zoom-list {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: none !important;
+        height: auto;
+        gap: 1em;
+        margin-bottom: 60px;
+    }
+
+    .detail-zoom-list>li:first-child {
+        grid-row: auto !important;
+        height: auto;
+    }
+
+    .detail-zoom-list>li:not(:first-child) {
+        height: auto;
+    }
+
+    .detail-zoom-list>li:first-child .img-box,
+    .detail-zoom-list>li:not(:first-child) .img-box {
+        height: 200px;
+    }
+
+    .detail-guide-list {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .detail-menu-wrap {
+        flex-direction: column;
+        gap: 40px;
+        margin-bottom: 60px;
+    }
+
+    .detail-menu-grid {
+        grid-template-columns: 1fr;
+    }
+}

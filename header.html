@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/header.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-bar">
+            <div class="header-inner">
+
+                <!-- header-left -->
+                <div class="header-left">
+                    <h1><a href="./index.html" class="header-logo">
+                            <img src="./images/logo/black.png" alt="Haevichi"></a>
+                    </h1>
+
+                    <nav class="main-nav" id="mobile-navigation" aria-label="주요 메뉴">
+                        <ul class="main-menu">
+
+                            <li class="main-menu-item">
+                                <a href="./offers.html" class="desktop-main-menu-link">스페셜 오퍼</a>
+
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false"
+                                    aria-controls="offers-submenu">
+                                    <span>스페셜 오퍼</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+
+                                <div class="mega-menu offers-mega-menu" id="offers-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group">
+                                            <a href="./offers.html#package" class="mega-menu-title">패키지</a>
+                                        </li>
+                                        <li class="mega-menu-group">
+                                            <a href="./offers.html#dining" class="mega-menu-title">다이닝</a>
+                                        </li>
+                                        <li class="mega-menu-group">
+                                            <a href="./offers.html#event" class="mega-menu-title">이벤트</a>
+                                        </li>
+                                        <li class="mega-menu-group">
+                                            <a href="./offers.html#wellness" class="mega-menu-title">웰니스</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <li class="main-menu-item">
+
+                                <a href="./hoteloverview.html" class="desktop-main-menu-link">
+                                    호텔
+                                </a>
+
+
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false"
+                                    aria-controls="hotel-submenu">
+
+                                    <span>호텔</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+
+                                </button>
+
+
+                                <div class="mega-menu hotel-mega-menu" id="hotel-submenu">
+
+                                    <ul class="mega-menu-list">
+
+
+                                        <!-- 스탠다드 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./hoteloverview.html#standard" class="mega-menu-title">
+                                                스탠다드
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#superior">
+                                                        수페리어
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#deluxe">
+                                                        디럭스
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#executive">
+                                                        이그제큐티브
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#ondol">
+                                                        온돌
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                        <!-- 스위트 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./hoteloverview.html#suite" class="mega-menu-title">
+                                                스위트
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#ocean-suite">
+                                                        오션 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#family-suite">
+                                                        패밀리 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#king-suite">
+                                                        킹 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#ondol-suite">
+                                                        온돌 스위트
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                        <!-- 프리미엄 스위트 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./hoteloverview.html#premium-suite" class="mega-menu-title">
+                                                프리미엄 스위트
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#haevichi-royal-suite">
+                                                        해비치/로얄 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#presidential-suite">
+                                                        프레지덴셜 스위트
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                        <!-- 특별객실 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./hoteloverview.html#special" class="mega-menu-title">
+                                                특별객실
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./hoteloverview.html#anise-space">
+                                                        아니스지 스페이스
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                    </ul>
+
+                                </div>
+
+                            </li>
+
+
+
+                            <!-- 리조트 -->
+
+                            <li class="main-menu-item">
+
+                                <a href="./resortoverview.html" class="desktop-main-menu-link">
+                                    리조트
+                                </a>
+
+
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false"
+                                    aria-controls="resort-submenu">
+
+                                    <span>리조트</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+
+                                </button>
+
+
+                                <div class="mega-menu resort-mega-menu" id="resort-submenu">
+
+                                    <ul class="mega-menu-list">
+
+
+                                        <!-- 스위트 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./resortoverview.html#suite" class="mega-menu-title">
+                                                스위트
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./resortoverview.html#junior-suite">
+                                                        주니어 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./resortoverview.html#ocean-suite">
+                                                        오션 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./resortoverview.html#palm-suite">
+                                                        팜 스위트
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                        <!-- 프리미엄 스위트 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./resortoverview.html#premium-suite" class="mega-menu-title">
+                                                프리미엄 스위트
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./resortoverview.html#junior-suite-terrace">
+                                                        주니어 스위트 테라스
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./resortoverview.html#classic-suite">
+                                                        클래식 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./resortoverview.html#grand-suite">
+                                                        그랜드 스위트
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                        <!-- 시그니처 스위트 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./resortoverview.html#signature-suites" class="mega-menu-title">
+                                                시그니처 스위트
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./resortoverview.html#signature-stone">
+                                                        시그니처 돌 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./resortoverview.html#signature-wind">
+                                                        시그니처 바람 스위트
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./resortoverview.html#signature-sunset">
+                                                        시그니처 노을 스위트
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                        <!-- 특별객실 -->
+                                        <li class="mega-menu-group">
+
+                                            <a href="./resortoverview.html#special-room" class="mega-menu-title">
+                                                특별객실
+                                            </a>
+
+                                            <ul class="mega-submenu">
+
+                                                <li>
+                                                    <a href="./resortoverview.html#master-suite">
+                                                        마스터 스위트
+                                                    </a>
+                                                </li>
+
+                                            </ul>
+
+                                        </li>
+
+
+                                    </ul>
+
+                                </div>
+
+                            </li>
+
+
+                            <li class="main-menu-item">
+                                <a href="./dining.html" class="desktop-main-menu-link">다이닝</a>
+
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false"
+                                    aria-controls="dining-submenu">
+                                    <span>다이닝</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+
+                                <div class="mega-menu dining-mega-menu" id="dining-submenu">
+                                    <ul class="mega-menu-list">
+
+                                        <!-- 레스토랑 -->
+                                        <li class="mega-menu-group">
+                                            <a href="./dining.html#restaurant" class="mega-menu-title">레스토랑</a>
+
+                                            <ul class="mega-submenu">
+                                                <li><a href="./dining.html#milliou">밀리우</a></li>
+                                                <li><a href="./dining.html#mer-et-terre">메르 &amp; 테르</a></li>
+                                                <li><a href="./dining.html#seommora">섬모라</a></li>
+                                                <li><a href="./dining.html#edi">이디</a></li>
+                                                <li><a href="./dining.html#hanoru">하노루</a></li>
+                                                <li><a href="./dining.html#darangshi">다랑쉬</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <!-- 바 -->
+                                        <li class="mega-menu-group">
+                                            <a href="./dining.html#bakery-bar" class="mega-menu-title">바</a>
+
+                                            <ul class="mega-submenu">
+                                                <li><a href="./dining.html#bar99">바99</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <!-- 베이커리 -->
+                                        <li class="mega-menu-group">
+                                            <a href="./dining.html#bakery-bar" class="mega-menu-title">베이커리</a>
+
+                                            <ul class="mega-submenu">
+                                                <li><a href="./dining.html#mago">마고</a></li>
+                                            </ul>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </li>
+
+
+                            <li class="main-menu-item">
+                                <a href="./wedding_business.html" class="desktop-main-menu-link">연회</a>
+
+
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false"
+                                    aria-controls="wedding-business-submenu">
+                                    <span>연회</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+
+
+                                <div class="mega-menu wedding-business-mega-menu" id="wedding-business-submenu">
+
+                                    <ul class="mega-menu-list">
+
+                                        <li class="mega-menu-group">
+                                            <a href="./wedding_business.html#wedding" class="mega-menu-title">웨딩</a>
+
+                                            <ul class="mega-submenu">
+                                                <li>
+                                                    <a href="./wedding_business.html#indoor-wedding">
+                                                        실내 웨딩
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./wedding_business.html#outdoor-wedding">
+                                                        실외 웨딩
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="mega-menu-group">
+                                            <a href="./wedding_business.html#business" class="mega-menu-title">
+                                                비즈니스
+                                            </a>
+
+                                            <ul class="mega-submenu">
+                                                <li>
+                                                    <a href="./wedding_business.html#grand-ballroom">
+                                                        그랜드볼룸
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./wedding_business.html#crystal-hall">
+                                                        크리스탈홀
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./wedding_business.html#diamond-hall">
+                                                        다이아몬드홀
+                                                    </a>
+                                                </li>
+
+                                                <li>
+                                                    <a href="./wedding_business.html#small-meeting">
+                                                        소규모 미팅
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="mega-menu-group">
+                                            <a href="./wedding_business.html#catering-service" class="mega-menu-title">
+                                                케이터링
+                                            </a>
+
+                                            <ul class="mega-submenu">
+                                                <li>
+                                                    <a href="./wedding_business.html#catering-service">
+                                                        케이터링 서비스
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <li class="main-menu-item">
+                                <a href="./facility.html" class="desktop-main-menu-link">부대시설</a>
+
+                                <button type="button" class="mobile-submenu-toggle" aria-expanded="false"
+                                    aria-controls="facility-submenu">
+                                    <span>부대시설</span>
+                                    <span class="mobile-submenu-chevron" aria-hidden="true"></span>
+                                </button>
+
+
+                                <div class="mega-menu facility-mega-menu" id="facility-submenu">
+                                    <ul class="mega-menu-list">
+                                        <li class="mega-menu-group">
+                                            <a href="#" class="mega-menu-title">스파&amp;피트니스</a>
+                                            <ul class="mega-submenu">
+                                                <li><a href="#">트윈 풀 (실내)</a></li>
+                                                <li><a href="#">트윈 풀 (야외)</a></li>
+                                                <li><a href="#">더 써드 풀 (야외)</a></li>
+                                                <li><a href="#">사우나</a></li>
+                                                <li><a href="#">스파</a></li>
+                                                <li><a href="#">피트니스센터</a></li>
+                                                <li><a href="#">테니스코트</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="mega-menu-group">
+                                            <a href="#" class="mega-menu-title">편의시설</a>
+                                            <ul class="mega-submenu">
+                                                <li><a href="#">마리</a></li>
+                                                <li><a href="#">비즈니스 센터</a></li>
+                                                <li><a href="#">편의점</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="mega-menu-group">
+                                            <a href="#" class="mega-menu-title">키즈시설</a>
+                                            <ul class="mega-submenu">
+                                                <li><a href="#">놀멍</a></li>
+                                                <li><a href="#">엔터테인먼트 존</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="mega-menu-group">
+                                            <a href="#" class="mega-menu-title">갤러리</a>
+                                            <ul class="mega-submenu">
+                                                <li><a href="#">갤러리존</a></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </li>
+
+                            <li class="main-menu-item main-menu-item--direct">
+                                <a href="./membership.html">멤버십</a>
+                            </li>
+
+                        </ul>
+
+                        <!-- 모바일 사용자 메뉴 -->
+                        <ul class="mobile-utility-menu" aria-label="사용자 메뉴">
+                            <li>
+                                <a href="#">
+                                    <img src="./images/icon/person.svg" alt="">
+                                    <span>로그인</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    <img src="./images/icon/calendar.svg" alt="">
+                                    <span>마이페이지</span>
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="#">
+                                    <img src="./images/icon/calendar.svg" alt="">
+                                    <span>예약조회</span>
+                                </a>
+                            </li>
+                        </ul>
+
+
+                    </nav>
+                </div>
+
+                <!-- header-right -->
+                <div class="header-right">
+                    <nav class="utility-nav" aria-label="사용자 메뉴">
+                        <ul class="utility-menu">
+                            <li><a href="#">로그인</a></li>
+                            <li><a href="#">마이페이지</a></li>
+                            <li><a href="#">예약조회</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="language-selector">
+                        <!-- popvoertarget : 어떤 메뉴 제어할지 지정 -->
+                        <!-- popovertargetaction : 그 메뉴를 어떻게 열고 닫을지 지정 -->
+                        <!-- popovertargetaction="toggle" : popover 클릭할 때마다 열기/닫기 가능하게 -->
+                        <button type="button" class="language-button" aria-label="언어 선택" popovertarget="language-menu"
+                            popovertargetaction="toggle">
+                            <span class="current-language">KR</span>
+                            <span class="language-chevron" aria-hidden="true"></span>
+                        </button>
+
+                        <ul class="language-menu" id="language-menu" popover>
+                            <li>
+                                <!-- popovertargetaction="hide" : 옵션 클릭 후 드롭다운 닫게 만들기  -->
+                                <button type="button" class="language-option" popovertarget="language-menu"
+                                    popovertargetaction="hide">
+                                    KR
+                                </button>
+                            </li>
+
+                            <li>
+                                <button type="button" class="language-option" popovertarget="language-menu"
+                                    popovertargetaction="hide">
+                                    EN
+                                </button>
+                            </li>
+                        </ul>
+
+                    </div>
+
+                    <a href="#" class="reservation-button">예약하기</a>
+
+                    <button type="button" class="mobile-menu-button" aria-label="전체 메뉴 열기"
+                        aria-controls="mobile-navigation" aria-expanded="false">
+                        <img src="./images/icon/menu.svg" alt="" class="mobile-menu-icon mobile-menu-open-icon">
+
+                        <img src="./images/icon/close.svg" alt="" class="mobile-menu-icon mobile-menu-close-icon">
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 모바일 메뉴 바깥 배경 -->
+        <button type="button" class="mobile-menu-backdrop" aria-label="메뉴 닫기" tabindex="-1">
+
+        </button>
+
+    </header>
+
+
+    <script>
+        const currentLanguage = document.querySelector(".current-language");
+        const languageOptions = document.querySelectorAll(".language-option");
+
+        languageOptions.forEach(function (option) {
+            option.addEventListener("click", function () {
+                currentLanguage.textContent = option.textContent.trim();
+            });
+        });
+        
+        const menuButton = document.querySelector(".mobile-menu-button");
+        const mobileNavigation = document.querySelector("#mobile-navigation");
+        const submenuButtons = document.querySelectorAll(".mobile-submenu-toggle");
+        const mobileMenuLinks = mobileNavigation.querySelectorAll(
+            'a[href]:not([href="#"])');
+        const mobileMenuBackdrop = document.querySelector(".mobile-menu-backdrop");
+        const desktopMedia = window.matchMedia("(min-width: 1280px)");
+
+        /* 열려 있는 모든 서브메뉴 닫기 */
+        function closeAllSubmenus() {
+            submenuButtons.forEach(function (button) {
+                const menuItem = button.closest(".main-menu-item");
+
+                button.setAttribute("aria-expanded", "false");
+                menuItem.classList.remove("is-expanded");
+            });
+        }
+
+        /* 전체 모바일 메뉴 열기·닫기 */
+        function setMobileMenu(open) {
+            mobileNavigation.classList.toggle("is-open", open);
+            document.body.classList.toggle("menu-open", open);
+
+            menuButton.setAttribute("aria-expanded", String(open));
+            menuButton.setAttribute(
+                "aria-label",
+                open ? "전체 메뉴 닫기" : "전체 메뉴 열기"
+            );
+
+            /* 전체 메뉴를 닫으면 열려 있던 서브메뉴도 초기화 */
+            if (!open) {
+                closeAllSubmenus();
+            }
+        }
+
+        /* 햄버거·닫기 버튼 */
+        menuButton.addEventListener("click", function () {
+            const isOpen = mobileNavigation.classList.contains("is-open");
+            mobileNavigation.classList.add("is-animated");
+            setMobileMenu(!isOpen);
+        });
+
+        /* 메뉴 바깥 배경을 클릭하면 전체 메뉴 닫기 */
+        mobileMenuBackdrop.addEventListener("click", function () {
+            setMobileMenu(false);
+        });
+
+        /* 메인메뉴 아코디언 */
+        submenuButtons.forEach(function (button) {
+            button.addEventListener("click", function () {
+                const menuItem = button.closest(".main-menu-item");
+                const isExpanded =
+                    button.getAttribute("aria-expanded") === "true";
+
+                /* 먼저 다른 서브메뉴를 모두 닫음 */
+                closeAllSubmenus();
+
+                /* 클릭한 메뉴가 닫혀 있었을 때만 열기 */
+                if (!isExpanded) {
+                    button.setAttribute("aria-expanded", "true");
+                    menuItem.classList.add("is-expanded");
+                }
+            });
+        });
+
+        /* 모바일 메뉴 링크를 선택하면 전체 메뉴 닫기 */
+        mobileMenuLinks.forEach(function (link) {
+            link.addEventListener("click", function () {
+                if (!desktopMedia.matches) {
+                    setMobileMenu(false);
+                }
+            });
+        });
+
+        /* Escape 키로 전체 메뉴 닫기 */
+        document.addEventListener("keydown", function (event) {
+            const isMenuOpen =
+                mobileNavigation.classList.contains("is-open");
+
+            if (event.key === "Escape" && isMenuOpen) {
+                setMobileMenu(false);
+                menuButton.focus();
+            }
+        });
+
+        /* 데스크톱 화면으로 전환되면 모바일 메뉴 초기화 */
+        desktopMedia.addEventListener("change", function (event) {
+            if (event.matches) {
+                mobileNavigation.classList.remove("is-animated");
+                setMobileMenu(false);
+            }
+        });
+    </script>
+
+</body>
+
+</html>
