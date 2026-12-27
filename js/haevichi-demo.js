@@ -15,8 +15,10 @@
   let state=initial();
   try{const raw=JSON.parse(sessionStorage.getItem('haevichi-demo-v1')||'null');if(raw)state={...state,...raw,search:{...state.search,...raw.search}}}catch{}
   if(!Array.isArray(state.bookings))state.bookings=[];if(state.booking&&!state.bookings.some(b=>b.ref===state.booking.ref))state.bookings.push(state.booking);
-  const save=()=>{try{sessionStorage.setItem('haevichi-demo-v1',JSON.stringify(state))}catch{}};
   const q=new URLSearchParams(location.search), page=app.dataset.page;
+  const portfolioPreview=q.get('portfolioPreview')==='1';
+  let previewSeed=false;
+  const save=()=>{if(previewSeed)return;try{sessionStorage.setItem('haevichi-demo-v1',JSON.stringify(state))}catch{}};
   const assets='images/figma/';
   const propNames={hotel:'Haevichi Hotel Jeju',resort:'Haevichi Resort Jeju',rolling:'Rollinghills Hotel'};
   const roomData=[
@@ -128,7 +130,10 @@
     return '<aside class="hd-book-summary"><h3>예약객실</h3><img src="'+r.img+'" alt="'+esc(r.name)+'"><h4>'+esc(p.name)+'</h4><p>객실 타입 : '+esc(r.name)+'<br>투숙 기간 : '+dateLabel(state.search.checkin)+' ~ '+dateLabel(state.search.checkout)+' · '+nights(state.search.checkin,state.search.checkout)+' Nights<br>객실 '+t.rooms+' · 성인 '+t.adults+' · 어린이 '+t.children+'</p><div class="total"><span>최종금액</span><strong id="hd-total">'+money(totalPrice())+'</strong></div></aside>'
   }
   function renderGuest(){
-    if(!state.room||!state.plan||selected().price===null){go('reservation.html');return}
+    if(!state.room||!state.plan||selected().price===null){
+      if(!portfolioPreview){go('reservation.html');return}
+      previewSeed=true;state.room='superior';state.plan='room-only';state.bookingMode='guest';state.guest=null;state.search={...initial().search};
+    }
     if(state.bookingMode==='member'&&!state.loggedIn){go('login.html',{tab:'member',next:'reservation'});return}
     if(state.bookingMode!=='member'){state.bookingMode='guest';state.plan=guestPlanId(state.plan);save()}
     const g=state.guest||{},domains=['naver.com','gmail.com','daum.net','hanmail.net','example.com','직접 입력'],terms=['이용 약관 동의','개인정보 수집 및 이용 동의','취소 규정 및 고지 동의','마케팅 정보 활용 및 광고성 정보 수신을 위한 개인정보 이용 동의'],termNotes=['체험 예약 과정에서 실제 숙박 계약이 체결되지 않습니다.','입력 정보는 현재 브라우저에서 처리되며 외부로 전송되지 않습니다.','체험 예약과 취소는 실제 예약에 영향을 주지 않습니다.','마케팅 정보 수신에 실제 동의하거나 광고가 발송되지 않습니다.'];
@@ -144,7 +149,7 @@
     $('#hd-all-terms').addEventListener('change',e=>{$$('input[name=terms]',f).forEach(c=>c.checked=e.target.checked)});
     $$('input[name=terms]',f).forEach(c=>c.addEventListener('change',sync));sync();
     $('select[name=domain]',f).addEventListener('change',e=>{const custom=$('#hd-custom-domain');custom.hidden=e.target.value!=='직접 입력';$('input',custom).required=!custom.hidden});
-    f.addEventListener('submit',e=>{e.preventDefault();const g=collectGuest();if(!/^\d{9,11}$/.test(g.phone.replace(/\D/g,''))){toast('휴대폰 번호를 확인해 주세요.');$('input[name=phone]',f).focus();return}if(g.domain==='직접 입력'&&!/^\S+\.\S+$/.test(g.customDomain||'')){toast('이메일 도메인을 확인해 주세요.');return}state.guest=g;go('reservation-confirm.html')});
+    f.addEventListener('submit',e=>{e.preventDefault();const g=collectGuest();if(!/^\d{9,11}$/.test(g.phone.replace(/\D/g,''))){toast('휴대폰 번호를 확인해 주세요.');$('input[name=phone]',f).focus();return}if(g.domain==='직접 입력'&&!/^\S+\.\S+$/.test(g.customDomain||'')){toast('이메일 도메인을 확인해 주세요.');return}previewSeed=false;state.guest=g;go('reservation-confirm.html')});
   }
   const record=rows=>'<dl class="hd-record">'+rows.map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')+'</dl>';
   function pendingRows(){const t=totals(),r=selected(),p=activePlan(),g=state.guest||{};return [['숙소',propNames[r.property]],['객실',r.name+' 룸'],['선택 상품',p.name+' · '+p.tag],['예약 방식',state.bookingMode==='member'?'회원':'비회원'],['체크인',dateLabel(state.search.checkin)],['체크아웃',dateLabel(state.search.checkout)],['투숙 인원','성인 '+t.adults+'명 · 어린이 '+t.children+'명 · 객실 '+t.rooms+'개'],['숙박 기간',nights(state.search.checkin,state.search.checkout)+'박'],['1박 객실 요금',money(p.price)],...(g.discount?[['프로모션','5% 할인']]:[]),['결제 방식',g.payment||'선결제'],['최종 금액',money(totalPrice())+' (세금 포함)']]}
@@ -154,8 +159,10 @@
     app.innerHTML='<section class="hd-confirm-wrap"><p class="hd-eyebrow">Reservation</p><h2>예약 정보 확인</h2><p>예약을 완료하기 전에 선택한 내용을 확인해 주세요.</p>'+record(pendingRows())+'<div class="hd-dual-actions">'+link('정보 수정　→','reservation-guest.html','hd-btn outline')+primary('예약 확정','data-action="confirm"')+'</div></section>'
   }
   function renderComplete(){
-    const b=state.booking;if(!b){go('reservation.html');return}
-    app.innerHTML='<section class="hd-complete-wrap"><div class="hd-complete-check" aria-hidden="true">✓</div><h2>예약이 완료되었습니다</h2><p>실제 예약 및 이메일 발송은 이루어지지 않습니다.</p><div class="hd-ref"><span>예약 번호</span><strong>'+esc(b.ref)+'</strong></div>'+record([['객실',b.roomName+' 룸'],['체크인',dateLabel(b.checkin)+' 15:00~'],['체크아웃',dateLabel(b.checkout)+' ~12:00'],['투숙 인원','성인 '+b.adults+'명 · 어린이 '+b.children+'명 · '+b.nights+'박'],['예약 방식',b.bookingMode==='member'?'회원':'비회원'],['결제 방식',b.payment],['최종 금액',money(b.total)+' (세금 포함)']])+'<div class="hd-notice-box">· 예약 내역은 현재 브라우저에서 확인할 수 있습니다.</div><div class="hd-dual-actions">'+link('예약조회','login.html?tab=guest')+link('홈화면으로','index.html')+'</div></section>'
+    const example=portfolioPreview&&!state.booking;
+    const b=state.booking||(example?{ref:'DEMO-2026',roomName:'오션 스위트',checkin:datePlus(today(),1),checkout:datePlus(today(),3),adults:2,children:0,nights:2,bookingMode:'guest',payment:'선결제',total:961100}:null);
+    if(!b){go('reservation.html');return}
+    app.innerHTML='<section class="hd-complete-wrap"><div class="hd-complete-check" aria-hidden="true">✓</div><h2>예약이 완료되었습니다</h2><p>'+(example?'포트폴리오 화면 예시 · 실제 예약 및 이메일 발송은 하지 않습니다.':'실제 예약 및 이메일 발송은 이루어지지 않습니다.')+'</p><div class="hd-ref"><span>예약 번호</span><strong>'+esc(b.ref)+'</strong></div>'+record([['객실',b.roomName+' 룸'],['체크인',dateLabel(b.checkin)+' 15:00~'],['체크아웃',dateLabel(b.checkout)+' ~12:00'],['투숙 인원','성인 '+b.adults+'명 · 어린이 '+b.children+'명 · '+b.nights+'박'],['예약 방식',b.bookingMode==='member'?'회원':'비회원'],['결제 방식',b.payment],['최종 금액',money(b.total)+' (세금 포함)']])+'<div class="hd-notice-box">· '+(example?'예시 예약번호입니다. 실제 체험 예약은 객실 선택부터 진행해 주세요.':'예약 내역은 현재 브라우저에서 확인할 수 있습니다.')+'</div><div class="hd-dual-actions">'+link('예약조회','login.html?tab=guest')+link('홈화면으로','index.html')+'</div></section>'
   }
   function renderHistory(){
     const b=(q.has('ref')?state.bookings.find(x=>x.ref===q.get('ref')):state.booking);
