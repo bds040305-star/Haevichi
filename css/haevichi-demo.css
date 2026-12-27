@@ -459,3 +459,16 @@
   .hd-page-compare .hd-compare-table img{display:block;width:min(100%,280px);aspect-ratio:16/9;height:auto;margin:0 auto 8px;object-fit:cover}
   .hd-page-compare .hd-compare-table tr:last-child .hd-btn{min-height:44px}
 }
+
+/* Unified mobile quick navigation: all artwork lives in the same 24px box. */
+@media(max-width:1024px){
+.hd-bottom-nav ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.hd-bottom-nav li{min-width:0;height:100%}
+.hd-bottom-nav a{gap:5px;line-height:16px;font-size:12px;white-space:nowrap;justify-content:center;text-align:center;padding:0}
+.hd-bottom-nav .hd-bottom-icon{display:block;width:24px;height:24px;flex:0 0 24px;margin:0;padding:0;border:0;border-radius:0;background:currentColor;mask:var(--hd-nav-icon) center/contain no-repeat;-webkit-mask:var(--hd-nav-icon) center/contain no-repeat}
+.hd-bottom-nav .hd-bottom-icon::before,.hd-bottom-nav .hd-bottom-icon::after{content:none}
+.hd-bottom-nav .hd-icon-search{--hd-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2210.5%22%20cy%3D%2210.5%22%20r%3D%227%22%2F%3E%3Cpath%20d%3D%22m16%2016%205%205%22%2F%3E%3C%2Fsvg%3E");}
+.hd-bottom-nav .hd-icon-login{--hd-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M11%204h7a2%202%200%200%201%202%202v12a2%202%200%200%201-2%202h-7M3%2012h12m-5-5%205%205-5%205%22%2F%3E%3C%2Fsvg%3E");}
+.hd-bottom-nav .hd-icon-user{--hd-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M4%2021v-1a8%208%200%200%201%2016%200v1%22%2F%3E%3C%2Fsvg%3E");}
+.hd-bottom-nav .hd-icon-globe{--hd-nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%2212%22%20rx%3D%224%22%20ry%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18%22%2F%3E%3C%2Fsvg%3E");}
+}
